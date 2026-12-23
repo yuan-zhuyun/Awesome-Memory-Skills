@@ -912,6 +912,14 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 <p><strong>结果与适用边界：</strong> 默认6条共检索技能共享回报；附录H有固定K6的leave-one-out对照，退役决策269/290一致，不可写成完全没有归因验证。仅一训练seed、五评估采样seed；基线多引自SkillRL，单样本t检验不代表独立训练重复。累计适应度混合策略阶段。</p>
 <p><strong>版本与位置：</strong> 2610.09832v2；§4.1—4.4、算法1、式3—12；§5及表1—3；§7；附录B/G/H、表11—14</p>
 <p><strong>日期：</strong> 首次公开 2026-10-07；发表或会期 2026-12</p>
+<span id="paper-2612.28144"></span><h2 id="2026-12-losing-track-of-sources-measuring-and-preventing-revocation-errors-in-agent-memory-systems">[2026-12] Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems</h2>
+<p><strong>作者：</strong> Takumi Otsuka；Kentaroh Toyoda；Alex Leung；Bhuvaneswari U</p>
+<p><strong>出处：</strong> arXiv预印本 · <a href="https://arxiv.org/abs/2612.28144">Paper</a> · <a href="https://arxiv.org/pdf/2612.28144">PDF</a> · <a href="https://github.com/ronin207/02-memory-support/tree/main/mem-support">Code</a></p>
+<p><strong>方法：</strong> 为每条事实记录支持它的来源集合。撤销一个来源时，只有失去全部支持的事实才应移除。评测分别统计独有标识符残留与共享标识符丢失。</p>
+<p><strong>数据、任务与指标：</strong> 10类场景共40个双来源案例，每例分别撤销A或B，每个系统共80次撤销。仅纳入撤销前能检出全部标识符的事件，按系统和撤销方向报告分母。</p>
+<p><strong>结果与适用边界：</strong> 表5先写入A再写入B。撤销A时，Graphiti在20次合格事件中有15次残留A独有标识符，Mem0在38次中有5次丢失共享标识符。Cognee在该方向的39次检索中均未检出两类错误。各系统检查层级和合格样本不同，检索结果无法证明底层数据已物理删除。</p>
+<p><strong>版本与位置：</strong> 2612.28144v1；§3.4–3.5、§4.1.1，表3–5</p>
+<p><strong>日期：</strong> 首次公开 2026-12-17；发表或会期 —</p>
 <h2 id="2026-11-who-remembers-what-multi-granularity-memory-extraction-for-multi-user-multi-agent-interaction">[2026-11] Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction</h2>
 <p><strong>作者：</strong> Yunzhe Wang；Mesut Erhan Unal；Sheng Zhang；Shabnam Ghadar；Peng Tang</p>
 <p><strong>出处：</strong> arXiv · <a href="https://arxiv.org/abs/2611.10439">Paper</a> · <a href="https://arxiv.org/pdf/2611.10439">PDF</a></p>

@@ -942,6 +942,16 @@ ALFWorld valid-unseen145题、六族、50环境步cap，主测greedy。4B FP16�
 
 70.24对Alita63.78与CoT51.71的差为6.46/18.53个百分点，非相对百分比；表2混合不同任务指标。 表3最大消融降幅来自去掉工具创建10.28pp；不将该差值全部归于外部经验。 §5.3/5.4给定历史记忆后仍继续演化；不当作冻结库的跨模型迁移证明。 同名项目仓库为网站，不能按可复现实验代码计数。 主表冷启动与§5预存记忆实验分开；扩大工具集合的收益不等于仅经验检索增益。LLM自生测试非外部正确性保证，未提供同总预算的全流程效率比较。项目仓库目前为网页，非研究实现。
 
+### Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems
+
+[论文](https://arxiv.org/abs/2612.28144) · [代码](https://github.com/ronin207/02-memory-support/tree/main/mem-support)。版本：2612.28144v1；定位：§3.4–3.5、§4.1.1，表3–5。
+
+例如，A记录了项目代号和上线日期，B只记录了同一上线日期。撤销A后，项目代号应消失，上线日期应保留。只检查代号是否消失会漏掉误删。
+
+10类场景共40个双来源案例，每例分别撤销A或B，每个系统共80次撤销。仅纳入撤销前能检出全部标识符的事件，按系统和撤销方向报告分母。 表5先写入A再写入B。撤销A时，Graphiti在20次合格事件中有15次残留A独有标识符，Mem0在38次中有5次丢失共享标识符。Cognee在该方向的39次检索中均未检出两类错误。各系统检查层级和合格样本不同，检索结果无法证明底层数据已物理删除。
+
+mem-support目录提供案例校验、标识符评分、参考适配器与记录回放。代码采用MIT许可，案例与回放数据采用CC BY 4.0许可。 [固定版本](https://github.com/ronin207/02-memory-support/tree/41440fe81ceb4cbbb1d3094100ccfb3ce725c9d0/mem-support)
+
 ### From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents
 
 [论文](https://aclanthology.org/2026.findings-acl.1337/) · [代码](https://github.com/geniesinc/Memora)。版本：Findings ACL 2026正式论文，28页；定位：§3.1–3.6、§4.1–4.2、§5–6，表2–5；附录E.1–E.2。

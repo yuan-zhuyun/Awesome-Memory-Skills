@@ -127,6 +127,7 @@
 | [Interactive Episodic Memory with User Feedback](https://arxiv.org/abs/2604.24893) | [Code](https://github.com/nsubedi11/CVPR26_ReFocus) | [详解](batch-methods.md#2026-04-interactive-episodic-memory-with-user-feedback) |
 | [Memora: A Harmonic Memory Representation Balancing Abstraction and Specificity](https://arxiv.org/abs/2602.03315) | [Code](https://github.com/microsoft/Memora) | [详解](batch-methods.md#2026-02-memora-a-harmonic-memory-representation-balancing-abstraction-and-specificity) |
 | [JanusVLN: Decoupling Semantics and Spatiality with Dual Implicit Memory for Vision-Language Navigation](https://arxiv.org/abs/2509.22548) | [Code](https://github.com/MIV-XJTU/JanusVLN) | [详解](batch-methods.md#2025-09-janusvln-decoupling-semantics-and-spatiality-with-dual-implicit-memory-for-vision-language-navigation) |
+| [Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems](https://arxiv.org/abs/2612.28144) | [Code](https://github.com/ronin207/02-memory-support/tree/main/mem-support) | [详解](paper-notes.md#2026-12-losing-track-of-sources-measuring-and-preventing-revocation-errors-in-agent-memory-systems) |
 | [AdaMEM: Test-Time Adaptive Memory for Language Agents](https://arxiv.org/abs/2606.05684) | [Code](https://github.com/yunx-z/AdaMEM) | [详解](batch-methods.md#2026-06-adamem-test-time-adaptive-memory-for-language-agents) |
 
 ## 固定版本技术入口

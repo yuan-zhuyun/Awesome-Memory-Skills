@@ -1794,6 +1794,22 @@
 
 **日期：** 首次公开 2026-10-07；发表或会期 2026-12
 
+## [2026-12] Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems
+
+**作者：** Takumi Otsuka；Kentaroh Toyoda；Alex Leung；Bhuvaneswari U
+
+**出处：** arXiv预印本 · [Paper](https://arxiv.org/abs/2612.28144) · [PDF](https://arxiv.org/pdf/2612.28144) · [Code](https://github.com/ronin207/02-memory-support/tree/main/mem-support)
+
+**方法：** 为每条事实记录支持它的来源集合。撤销一个来源时，只有失去全部支持的事实才应移除。评测分别统计独有标识符残留与共享标识符丢失。
+
+**数据、任务与指标：** 10类场景共40个双来源案例，每例分别撤销A或B，每个系统共80次撤销。仅纳入撤销前能检出全部标识符的事件，按系统和撤销方向报告分母。
+
+**结果与适用边界：** 表5先写入A再写入B。撤销A时，Graphiti在20次合格事件中有15次残留A独有标识符，Mem0在38次中有5次丢失共享标识符。Cognee在该方向的39次检索中均未检出两类错误。各系统检查层级和合格样本不同，检索结果无法证明底层数据已物理删除。
+
+**版本与位置：** 2612.28144v1；§3.4–3.5、§4.1.1，表3–5
+
+**日期：** 首次公开 2026-12-17；发表或会期 —
+
 ## [2026-11] Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction
 
 **作者：** Yunzhe Wang；Mesut Erhan Unal；Sheng Zhang；Shabnam Ghadar；Peng Tang

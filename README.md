@@ -28,6 +28,7 @@
 
 ## News
 
+- **2026-12-23 · 评测更新**：加入[Losing Track of Sources](https://arxiv.org/abs/2612.28144)与双来源撤销评测工具，区分独有信息残留和共享事实误删。
 - **2026-12-09 · 资源更新**：完善逐篇实验记录与作者源码导航，汇总样本单位、反馈权限、读写时点及构建、维护和部署成本。
 - **2026-12-09 · 资源更新**：逐篇阅读索引覆盖完整目录；英文详解与研究分析补齐技能提炼、迁移、反馈信用、生命周期及经典记忆设计。
 - **2026-12-09 · 资源更新**：英文详解与研究分析扩展长视频记忆、权限与风险、任务依赖、技能路由、程序演化及生命周期，逐项保留评价单位与成本口径。
@@ -748,6 +749,9 @@
   在轨迹片段前后放置读写记忆token，通过分段递归传递状态；Memory Retention Valve以旧记忆对新记忆做跨注意力筛选，结合缓存隐藏状态保留远程线索。
 
 ### 安全、冲突与生命周期
+
+- **[2026-12] Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems** · arXiv预印本 · [Paper](https://arxiv.org/abs/2612.28144) · [PDF](https://arxiv.org/pdf/2612.28144) · [Code](https://github.com/ronin207/02-memory-support/tree/main/mem-support)
+  合并两个来源的记忆后，分别撤销其中一个来源，检查该来源独有的信息是否仍能检出，以及另一来源仍支持的事实是否遭到误删。
 
 - **[2026-11] Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction** · arXiv · [Paper](https://arxiv.org/abs/2611.10439) · [PDF](https://arxiv.org/pdf/2611.10439)
   从独立用户—代理轨迹提取条件化经验，分可复用与受保护写入流，在PAIR/USER/AGENT/GLOBAL四种受众范围内检索、重新定域与合并。

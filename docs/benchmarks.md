@@ -251,6 +251,7 @@ CRAFTS的HR@1采用20候选而非全库排序；TutorialGUI的任务Avg按应用
 | 基准 | 数据与任务 | 指标口径 | 必须保留的条件 |
 | --- | --- | --- | --- |
 | [Memora](https://aclanthology.org/2026.findings-acl.1337/) | 10人设、周/月/季度，共600题 | 每题FAMA=max(0,MPA−λ(1−FAA))；λ为遗忘标准占比 | 任务期别0–100，三期相加0–300；直接LLM截断历史，代理增量摄入；不测物理删除。 |
+| [Losing Track of Sources](https://arxiv.org/abs/2612.28144) | 40个双来源案例，每例独立撤销A或B | 按方向统计撤销来源独有标识符残留和共享标识符丢失 | 只统计撤销前标识符齐全的事件，分开报告存储层检查和检索结果。 |
 | [PerMemSafe](https://aclanthology.org/2026.findings-acl.320/) | 5风险域、SP/DE两轨 | Recall@3、PSR；PHS=1–5分×20 | DE要求明确识别解除风险并引用历史；不是临床安全率；Gemini下SentinelMem检索分数并非最高。 |
 | [AgentCL](https://arxiv.org/abs/2606.02461v3) | 依赖/常规流、独立任务，两遍协议 | PG=F−B、SG=S−F、GG=H−B，pp | SG含本题经验写入；依赖流多前置任务；非参数记忆，主编码结果三次平均。 |
 | [Mem²Evolve](https://aclanthology.org/2026.acl-long.952/) | 8基准、6任务类型 | 不同任务指标的等权宏平均 | 70.24与63.78差6.46pp；TravelPlanner为五约束/交付指标平均，不统称所有单项均Pass@1。 |
@@ -265,6 +266,6 @@ SkillWeaver的目标网站探索开销、SkillCraft双模式均成功子集的to
 
 ## 逐篇实验记录
 
-[177篇协议记录 JSON](../data/protocol-register.json) · [CSV](../data/protocol-register.csv)
+[178篇协议记录 JSON](../data/protocol-register.json) · [CSV](../data/protocol-register.csv)
 
 每条保留论文版本、任务设置、指标及比较条件。共享数据集在不同论文中分别保留切分、基座和预算，记录通过逐篇说明连接到对应方法。

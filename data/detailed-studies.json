@@ -2476,5 +2476,19 @@
     "paper_url": "https://arxiv.org/abs/2412.06531",
     "pdf_url": "https://arxiv.org/pdf/2412.06531",
     "code": ""
+  },
+  {
+    "id": "2612.28144",
+    "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+    "topic": "安全、冲突与生命周期",
+    "first_submitted": "2026-12-17T08:10:49Z",
+    "venue_month": "",
+    "venue": "arXiv预印本",
+    "publication_status": "preprint",
+    "reviewed_version": "2612.28144v1",
+    "notes": "../docs/paper-notes.md#2026-12-losing-track-of-sources-measuring-and-preventing-revocation-errors-in-agent-memory-systems",
+    "paper_url": "https://arxiv.org/abs/2612.28144",
+    "pdf_url": "https://arxiv.org/pdf/2612.28144",
+    "code": "https://github.com/ronin207/02-memory-support/tree/main/mem-support"
   }
 ]

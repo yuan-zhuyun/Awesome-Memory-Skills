@@ -2830,5 +2830,21 @@
     "paper_url": "https://arxiv.org/abs/2412.06531",
     "pdf_url": "https://arxiv.org/pdf/2412.06531",
     "code": ""
+  },
+  {
+    "id": "2612.28144",
+    "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+    "study_type": "primary_study",
+    "topic": "安全、冲突与生命周期",
+    "first_submitted": "2026-12-17T08:10:49Z",
+    "venue_month": "",
+    "venue": "arXiv预印本",
+    "reviewed_version": "2612.28144v1",
+    "setting_and_metrics": "10类场景共40个双来源案例，每例分别撤销A或B，每个系统共80次撤销。仅纳入撤销前能检出全部标识符的事件，按系统和撤销方向报告分母。",
+    "comparison_conditions": "表5先写入A再写入B。撤销A时，Graphiti在20次合格事件中有15次残留A独有标识符，Mem0在38次中有5次丢失共享标识符。Cognee在该方向的39次检索中均未检出两类错误。各系统检查层级和合格样本不同，检索结果无法证明底层数据已物理删除。",
+    "notes": "../docs/paper-notes.md#2026-12-losing-track-of-sources-measuring-and-preventing-revocation-errors-in-agent-memory-systems",
+    "paper_url": "https://arxiv.org/abs/2612.28144",
+    "pdf_url": "https://arxiv.org/pdf/2612.28144",
+    "code": "https://github.com/ronin207/02-memory-support/tree/main/mem-support"
   }
 ]

@@ -6531,5 +6531,38 @@
     "fulltext_url": "",
     "listing_month": "2024-12",
     "listing_date_basis": "manuscript_date"
+  },
+  {
+    "id": "2612.28144",
+    "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+    "authors": [
+      "Takumi Otsuka",
+      "Kentaroh Toyoda",
+      "Alex Leung",
+      "Bhuvaneswari U"
+    ],
+    "first_submitted": "2026-12-17T08:10:49Z",
+    "updated": "2026-12-17T08:10:49Z",
+    "venue": "arXiv预印本",
+    "venue_month": "",
+    "venue_evidence": "",
+    "paper_url": "https://arxiv.org/abs/2612.28144",
+    "pdf_url": "https://arxiv.org/pdf/2612.28144",
+    "category": "多来源记忆撤销与误删评测",
+    "contribution": "为每条事实记录支持它的来源集合。撤销一个来源时，只有失去全部支持的事实才应移除。评测分别统计独有标识符残留与共享标识符丢失。",
+    "limitation": "表5先写入A再写入B。撤销A时，Graphiti在20次合格事件中有15次残留A独有标识符，Mem0在38次中有5次丢失共享标识符。Cognee在该方向的39次检索中均未检出两类错误。各系统检查层级和合格样本不同，检索结果无法证明底层数据已物理删除。",
+    "datasets": "10类场景共40个双来源案例，每例分别撤销A或B，每个系统共80次撤销。仅纳入撤销前能检出全部标识符的事件，按系统和撤销方向报告分母。",
+    "reviewed_version": "2612.28144v1",
+    "evidence_sections": "§3.4–3.5、§4.1.1，表3–5",
+    "project_url": "",
+    "model_url": "",
+    "dataset_url": "https://github.com/ronin207/02-memory-support/tree/main/mem-support/dataset",
+    "workshop_evidence": "",
+    "workshop_note": "",
+    "code": "https://github.com/ronin207/02-memory-support/tree/main/mem-support",
+    "publication_status": "preprint",
+    "topic": "安全、冲突与生命周期",
+    "summary": "合并两个来源的记忆后，分别撤销其中一个来源，检查该来源独有的信息是否仍能检出，以及另一来源仍支持的事实是否遭到误删。",
+    "code_scope": "mem-support目录提供案例校验、标识符评分、参考适配器与记录回放。代码采用MIT许可，案例与回放数据采用CC BY 4.0许可。"
   }
 ]

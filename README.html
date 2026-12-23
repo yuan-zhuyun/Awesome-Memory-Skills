@@ -31,6 +31,7 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 <p><strong>研究资源：</strong> <a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%8C%87%E6%A0%87">数据与指标</a> · <a href="#%E4%BB%A3%E7%A0%81%E4%B8%8E%E6%95%B0%E6%8D%AE">作者代码与实现</a> · <a href="docs/figure-credits.md">图源与许可</a></p>
 <h2 id="news">News</h2>
 <ul>
+<li><strong>2026-12-23 · 评测更新</strong>：加入<a href="https://arxiv.org/abs/2612.28144">Losing Track of Sources</a>与双来源撤销评测工具，区分独有信息残留和共享事实误删。</li>
 <li><strong>2026-12-09 · 资源更新</strong>：完善逐篇实验记录与作者源码导航，汇总样本单位、反馈权限、读写时点及构建、维护和部署成本。</li>
 <li><strong>2026-12-09 · 资源更新</strong>：逐篇阅读索引覆盖完整目录；英文详解与研究分析补齐技能提炼、迁移、反馈信用、生命周期及经典记忆设计。</li>
 <li><strong>2026-12-09 · 资源更新</strong>：英文详解与研究分析扩展长视频记忆、权限与风险、任务依赖、技能路由、程序演化及生命周期，逐项保留评价单位与成本口径。</li>
@@ -813,6 +814,10 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 </ul>
 <h3 id="安全冲突与生命周期">安全、冲突与生命周期</h3>
 <ul>
+<li>
+<p><strong>[2026-12] Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems</strong> · arXiv预印本 · <a href="https://arxiv.org/abs/2612.28144">Paper</a> · <a href="https://arxiv.org/pdf/2612.28144">PDF</a> · <a href="https://github.com/ronin207/02-memory-support/tree/main/mem-support">Code</a>
+  合并两个来源的记忆后，分别撤销其中一个来源，检查该来源独有的信息是否仍能检出，以及另一来源仍支持的事实是否遭到误删。</p>
+</li>
 <li>
 <p><strong>[2026-11] Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction</strong> · arXiv · <a href="https://arxiv.org/abs/2611.10439">Paper</a> · <a href="https://arxiv.org/pdf/2611.10439">PDF</a>
   从独立用户—代理轨迹提取条件化经验，分可复用与受保护写入流，在PAIR/USER/AGENT/GLOBAL四种受众范围内检索、重新定域与合并。</p>

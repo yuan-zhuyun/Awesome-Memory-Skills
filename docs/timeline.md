@@ -4,6 +4,9 @@
 
 首次稿件年月与会期/正式发表月分别保留；首稿日期未知时，按标注的会期月排列。
 
+- **[2026-12] Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems** · arXiv预印本 · [Paper](https://arxiv.org/abs/2612.28144) · [PDF](https://arxiv.org/pdf/2612.28144) · [Code](https://github.com/ronin207/02-memory-support/tree/main/mem-support)
+  合并两个来源的记忆后，分别撤销其中一个来源，检查该来源独有的信息是否仍能检出，以及另一来源仍支持的事实是否遭到误删。
+
 - **[2026-12] Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge** · arXiv预印本 · [Paper](https://arxiv.org/abs/2612.03541) · [PDF](https://arxiv.org/pdf/2612.03541)
   以BM25与语义相似混合检索事实schema，再批量关联和更新当前/历史单元，以结构化证据支持长期对话问答。
 
