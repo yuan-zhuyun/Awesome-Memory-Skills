@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lifecycle-transfer</title><link rel="stylesheet" href="style.css"><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main id="top"><p><a href="README.html">返回论文目录</a></p>
+<h1 id="技能生命周期与迁移八篇论文的证据对照">技能生命周期与迁移：八篇论文的证据对照</h1>
+<p>技能的可执行形式、历史使用结果和当前适用性，是三个不同问题。以下按首次公开年月整理技能实践、迁移、边界检查与版本维护；正式发表月或已录用会期另列，预印本保留状态。</p>
+<p><a href="README.html">论文清单</a> · <a href="protocol-comparison.html">效用与验证协议</a> · <a href="benchmarks.html">数据与指标</a> · <a href="data/lifecycle-transfer.json">结构化对照</a></p>
+<h2 id="持久资产与维护对象">持久资产与维护对象</h2>
+<table>
+<thead>
+<tr>
+<th>首次公开 / 发表或会期</th>
+<th>工作与资源</th>
+<th>保存与更新什么</th>
+<th>迁移或变化如何测试</th>
+<th>解释边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-04</td>
+<td><a href="https://arxiv.org/abs/2504.07079">SkillWeaver</a> · <a href="https://github.com/OSU-NLP-Group/SkillWeaver">Code</a></td>
+<td>带签名、说明、使用记录和前置条件的Python API；实践后合成API，生成参数做单元测试，失败用于调试与文档修订</td>
+<td>GPT-4o建库后给同一代理框架的GPT-4o-mini使用；各网站先独立探索</td>
+<td>代码能执行不等于任务完成；未由此证明网站漂移后的长期有效性</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td><a href="https://arxiv.org/abs/2603.00718">SkillCraft</a> · <a href="https://github.com/shiqichen17/SkillCraft">Code</a></td>
+<td>缓存的工具组合程序及参数接口；先源任务建库，再拷贝固定缓存；静态复用模式禁止创建新技能</td>
+<td>跨难度复用；跨模型为8个hard任务、4模型的16种作者—执行器组合</td>
+<td>少量任务上的100%执行或完成率不等普适迁移；token节省采用两模式均成功子集</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-10（发表）</td>
+<td><a href="https://arxiv.org/abs/2603.02766">EvoSkill</a> · <a href="https://github.com/sentient-agi/EvoSkill">Code</a></td>
+<td>包含SKILL.md及可选脚本、资源的技能目录；以失败提出/生成候选，经验证集选择，达到停机条件后固定产物测试</td>
+<td>固定库换执行器或数据集；提出者/生成者始终为Opus4.6</td>
+<td>源执行器不是技能作者；Kimi经验生成的库对Sonnet可能负迁移，框架差异也需保留</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td><a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a> · <a href="https://github.com/Qwen-Applications/Trace2Skill">Code</a></td>
+<td>从成功/失败诊断和补丁层次合并的固定技能目录；轨迹分析、并行补丁与层次整合在部署前完成；分离技能作者与使用者</td>
+<td>固定技能跨35B/122B、模型族及OOD任务使用</td>
+<td>少数大幅收益不能替代全列结果；技能生成与执行成本分别计算</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-10（发表）</td>
+<td><a href="https://arxiv.org/abs/2604.01687">CoEvoSkills</a> · <a href="https://github.com/Zhang-Henry/CoEvoSkills">Code</a></td>
+<td>任务技能包与同步演化的替代测试套件；替代测试过关后调用隐藏oracle，只返回通过/失败；预算内升级测试并修订技能</td>
+<td>Opus4.6生成技能交给另外6模型；目标模型各3次运行</td>
+<td>隐藏测试内容不等于完全没有真值反馈；同任务新环境复执行不等未见任务留出</td>
+</tr>
+<tr>
+<td>2026-08 / 2026-10（发表）</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1141/">BASM</a></td>
+<td>过程核心及适用、风险、规避、恢复四类边界字段；检索后按当前状态暴露边界，先字符串/schema检查，再处理歧义条件和局部失败</td>
+<td>检验状态条件下应使用或抑制什么；不是单纯把更长技能交给执行器</td>
+<td>当前边界使用不自动证明长期漂移维护；低攻击成功率需同时检查正常任务效用</td>
+</tr>
+<tr>
+<td>2026-10 / 2026-12（会期，已录用）</td>
+<td><a href="https://arxiv.org/abs/2610.09832">SkillForge</a> · <a href="https://github.com/YuyaoGe/SkillForge">Code</a></td>
+<td>trial/active/stable/retired四态技能库及累计适应度；SFT前预退役筛选，随后GRPO与库共同演化，按使用门槛、阈值和教师变异更新</td>
+<td>主要检验策略训练过程中的技能选择、退役和补充；适应度混合策略阶段</td>
+<td>stable可同周期降级并退役；累计成功率不等当前环境的可靠度置信区间</td>
+</tr>
+<tr>
+<td>2026-11</td>
+<td><a href="https://arxiv.org/abs/2611.39662">Agent Skills Under Change</a></td>
+<td>按事实、接口、执行边界、策略定位的版本化技能更新；受影响任务与应保留行为联合回放，失败或未知保留父版本，必要时恢复已验证检查点</td>
+<td>构造变化下的更新与保护，而不是固定技能跨模型移植</td>
+<td>四条16状态流相关；8个失败状态来自同一传播错误，不是8次独立事件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="决定如何解释结论的实验细节">决定如何解释结论的实验细节</h2>
+<ul>
+<li>
+<p><strong>SkillWeaver</strong>：表1GPT-4o平均22.6→29.8，增7.2pp；mini9.2→14.1，增4.9pp。正文相对增幅与部分表中增幅不一致，原始分数优先保留。 证据：arXiv v1 §2.1–2.3、§3.1–3.4、§4.1–4.2表1–2；附录A.5–A.8/B；所读版本：arXiv2504.07079v1。<a href="https://arxiv.org/abs/2504.07079">Paper</a></p>
+</li>
+<li>
+<p><strong>SkillCraft</strong>：跨模型技能质量不同可带来54–81%节省，也可增加成本；不能把最高约80%写成全部任务流量的节省。 证据：arXiv v2 §4表2；§5.1–5.3表3–4、图7；所读版本：2603.00718v2。<a href="https://arxiv.org/abs/2603.00718">Paper</a></p>
+</li>
+<li>
+<p><strong>EvoSkill</strong>：Sonnet经验库可使gpt-oss120b由22.9%到30.1%；反向组合不保证相同收益。Claude Code与其他模型的OpenCode条件分列。 证据：COLM终稿§2、§3.1/3.6–3.7表5、§6；所读版本：COLM2026 final pre-proceedings。<a href="https://arxiv.org/abs/2603.02766">Paper</a></p>
+</li>
+<li>
+<p><strong>Trace2Skill</strong>：35B作者Creation+Error在122B使用者WikiTQ相对Parametric增57.65pp，但同一行Soft指标降7.70分；跨模型受益不等各指标都改善。 证据：arXiv v5 §2、§3.2–3.5表1–3、§4表4–6、附录B.4；所读版本：2603.25158v5。<a href="https://arxiv.org/abs/2603.25158">Paper</a></p>
+</li>
+<li>
+<p><strong>CoEvoSkills</strong>：最多5个oracle轮次、每轮替代修复上限15；报告约35–44pp跨模型收益时保留任务级演化与框架条件。 证据：COLM终稿§3.2–3.3/算法1；§4.1/4.3表3；附录A；所读版本：COLM2026 final pre-proceedings。<a href="https://arxiv.org/abs/2604.01687">Paper</a></p>
+</li>
+<li>
+<p><strong>BASM</strong>：8B AgentDojo正常效用35.93低于无记忆40.99。攻击率降低与合法任务效用不能合成无代价的安全增益。 证据：EMNLP正式版§3探针、§4.1–4.2式3–11、§5表1–4；所读版本：2026.findings-emnlp.1141 official PDF。<a href="https://aclanthology.org/2026.findings-emnlp.1141/">Paper</a></p>
+</li>
+<li>
+<p><strong>SkillForge</strong>：附录固定K=6的逐技能删除与默认共享回报，在269/290个技能上退役决定一致；这是已有归因检查，不能写成完全没有。 证据：arXiv v2 §4.2–4.4式7–12/算法1；附录H表13–14；所读版本：2610.09832v2。<a href="https://arxiv.org/abs/2610.09832">Paper</a></p>
+</li>
+<li>
+<p><strong>Agent Skills Under Change</strong>：坐标/通用补丁经过共享修复均到64/64，差异主要在需修复状态数。95.6%记录token节省混合局部输入、52次生成、12次确定性回滚和修复。 证据：arXiv v1 §3.3–3.4、§4、§5.3–5.4图3/6；附录B/C；所读版本：2611.39662v1。<a href="https://arxiv.org/abs/2611.39662">Paper</a></p>
+</li>
+</ul>
+<h2 id="三条需要分开的发展线">三条需要分开的发展线</h2>
+<p><strong>技能产物的复用。</strong> SkillWeaver、SkillCraft、EvoSkill和Trace2Skill分别把网页交互、工具程序或多轨迹经验封装为可移植产物。判断迁移证据时，先确认技能是否固定，源轨迹由谁产生、技能由谁整理、目标执行器是否继续适配，以及工具接口和框架是否匹配。强作者、强执行器和更大验证预算是不同因素。</p>
+<p><strong>当前情境下的调用边界。</strong> BASM针对过程相似却不该模仿的状态；其边界字段和运行检查需要与正常效用一起解释。相关检索、模式匹配、可执行与实际收益不能互相替代。它与技能产物跨模型使用回答的是不同问题。</p>
+<p><strong>随时间进行的维护。</strong> SkillForge研究策略学习过程中的库晋升、退役和变异，Agent Skills Under Change研究显式事实或接口改变后的更新、保护与回滚。训练策略演化、外部环境漂移和确定性版本恢复具有不同变化来源，不能合并成一个笼统的“长期可靠”结论。</p>
+<p>这些论文共同支持保留来源、适用条件和版本，并分别报告新情境收益、旧行为回归、错误传播及总成本。固定库迁移、在线重新演化和修改后回放应分别列示；某次验证通过，不意味着后续所有消费者和环境仍可安全复用。上述为跨论文综合，没有将未完成的统一实验写成已有结果。</p><span hidden></span></main></body></html>

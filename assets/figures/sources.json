@@ -1,0 +1,322 @@
+[
+  {
+    "id": "acl-2026.findings-acl.829",
+    "title": "Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution",
+    "authors": [
+      "Zouying Cao",
+      "Jiaji Deng",
+      "Li Yu",
+      "Weikang Zhou",
+      "Zhaoyang Liu",
+      "Bolin Ding",
+      "Hai Zhao"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.829/",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "f8b1737154204774a937a622e684c5d24916d44752061ec132b60612a5951141",
+    "width": 1820,
+    "height": 1216,
+    "transformations": "Cropped only surrounding paper text; the complete figure including its panels, legends and labels is rendered without scientific edits."
+  },
+  {
+    "id": "acl-2026.findings-acl.829",
+    "title": "Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution",
+    "authors": [
+      "Zouying Cao",
+      "Jiaji Deng",
+      "Li Yu",
+      "Weikang Zhou",
+      "Zhaoyang Liu",
+      "Bolin Ding",
+      "Hai Zhao"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.829/",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "6a1c3db4ea9af5234fec05201e580280521be9d4ab4011f7c44c8b68f475df5d",
+    "width": 880,
+    "height": 392,
+    "transformations": "Cropped only surrounding paper text; the complete figure including its panels, legends and labels is rendered without scientific edits."
+  },
+  {
+    "id": "acl-2026.findings-acl.829",
+    "title": "Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution",
+    "authors": [
+      "Zouying Cao",
+      "Jiaji Deng",
+      "Li Yu",
+      "Weikang Zhou",
+      "Zhaoyang Liu",
+      "Bolin Ding",
+      "Hai Zhao"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.829/",
+    "figure": 5,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a532caf87c6cc2c6a3567dc9b69f081220718770702e9cff365ccf483ea06bf7",
+    "width": 892,
+    "height": 636,
+    "transformations": "Cropped only surrounding paper text; the complete figure including its panels, legends and labels is rendered without scientific edits."
+  },
+  {
+    "id": "2026.findings-acl.1535",
+    "title": "Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory",
+    "authors": [
+      "Sirui Liang",
+      "Pengfei Cao (曹鹏飞)",
+      "Jian Zhao",
+      "Wenhao Teng",
+      "Xiangwen Liao",
+      "Jun Zhao",
+      "Kang Liu"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.1535/",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "0610727769fae21facd3aadb217ab4ba3bb4a148ce3455416f102ff5d978c515",
+    "width": 880,
+    "height": 800,
+    "transformations": "Cropped only surrounding paper text; the complete figure including its panels, legends and labels is rendered without scientific edits."
+  },
+  {
+    "id": "2601.03236",
+    "title": "MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents",
+    "authors": [
+      "Dongming Jiang",
+      "Yi Li",
+      "Guanpeng Li",
+      "Bingzhe Li"
+    ],
+    "paper_url": "https://aclanthology.org/2026.acl-long.1709/",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "f0f55f5b93d91c805f36eb522f4c368f322b720073fbda4bc7845fb59dcf2d79",
+    "width": 1820,
+    "height": 748,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2601.01885",
+    "title": "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents",
+    "authors": [
+      "Yi Yu",
+      "Liuyi Yao",
+      "Yuexiang Xie",
+      "Qingquan Tan",
+      "Jiaqi Feng",
+      "Yaliang Li",
+      "Libing Wu"
+    ],
+    "paper_url": "https://aclanthology.org/2026.acl-long.981/",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bdadd2fa060fcb480f80c17b0106d6cd0caed66d09dc38d8b861eb97ec3ab2da",
+    "width": 1820,
+    "height": 832,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2606.00619",
+    "title": "MemPro: Agentic Memory Systems as Evolvable Programs",
+    "authors": [
+      "Qingshan Liu",
+      "Guoqing Wang",
+      "Wen Wu",
+      "Jingqi Huang",
+      "Xinqi Tao",
+      "Dejia Song",
+      "Jie Zhou",
+      "Liang He"
+    ],
+    "paper_url": "https://aclanthology.org/2026.emnlp-main.1364/",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "baa0eae5001eaa9f0cd213c9cf7bcc53f97161173ceb6036051d5f58e492734c",
+    "width": 1820,
+    "height": 776,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2026.emnlp-main.491",
+    "title": "Dynamic Dual-Granularity Skill Bank for Agentic RL",
+    "authors": [
+      "Songjun Tu",
+      "Chengdong Xu",
+      "Qichao Zhang",
+      "Yaocheng Zhang",
+      "Xiangyuan Lan",
+      "Linjing Li",
+      "Dong Li",
+      "Dongbin Zhao"
+    ],
+    "paper_url": "https://aclanthology.org/2026.emnlp-main.491/",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "105665a9e183f0dcba1d35ec08fa5b35a5a27a2c0372b060335d0b49a4c91a00",
+    "width": 1820,
+    "height": 560,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "acl-2026.findings-acl.1619",
+    "title": "RecMem: Recurrence-based Memory Consolidation for Efficient and Effective Long-Running LLM Agents",
+    "authors": [
+      "Zijie Dai",
+      "Shiyuan Deng",
+      "Sheng Guan",
+      "Yizhou Tian",
+      "Xin Yao",
+      "Xiao Yan",
+      "James Cheng"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.1619/",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a7a12df9c058ad12e269f717ebaa85759f68c60082d098762fa6cf471e5992e1",
+    "width": 1820,
+    "height": 864,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "acl-2026.findings-acl.320",
+    "title": "PerMemSafe: Benchmarking Implicit Personalized Safety of Long-Horizon Self-Evolving Agents",
+    "authors": [
+      "Hengyu An",
+      "Minxi Li",
+      "Naen Xu",
+      "Chunyi Zhou",
+      "Xiaogang Xu",
+      "Tianyu Du",
+      "Jinbao Li",
+      "Shouling Ji"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-acl.320/",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "c95f89ba216abe160c1badd7e470e98b7465cb76a346dde7a932dfa4d706bad9",
+    "width": 880,
+    "height": 644,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2603.18718",
+    "title": "MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution",
+    "authors": [
+      "Minhua Lin",
+      "Zhiwei Zhang",
+      "Hanqing Lu",
+      "Hui Liu",
+      "Xianfeng Tang",
+      "Qi He",
+      "Xiang Zhang",
+      "Suhang Wang"
+    ],
+    "paper_url": "https://aclanthology.org/2026.emnlp-main.2339/",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "ef0eb3aeb58324aa7d3b4bcba44e7858d1c678effb5f666ca8b71a1823258952",
+    "width": 880,
+    "height": 496,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2603.18718",
+    "title": "MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution",
+    "authors": [
+      "Minhua Lin",
+      "Zhiwei Zhang",
+      "Hanqing Lu",
+      "Hui Liu",
+      "Xianfeng Tang",
+      "Qi He",
+      "Xiang Zhang",
+      "Suhang Wang"
+    ],
+    "paper_url": "https://aclanthology.org/2026.emnlp-main.2339/",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "337427bb559471181ec0eaa42b41e377ce7597f321e1fa9faa015f0b3a017b25",
+    "width": 880,
+    "height": 360,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2026.findings-emnlp.905",
+    "title": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+    "authors": [
+      "Xinze Li",
+      "Ziyue Zhu",
+      "Siyuan Liu",
+      "Yubo Ma",
+      "Yuhang Zang",
+      "Yixin Cao",
+      "Aixin Sun"
+    ],
+    "paper_url": "https://aclanthology.org/2026.findings-emnlp.905/",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "82d21d671ced6e19ea2e4f5ea50ea78a09b31c0905134dc084fdaf8dd451493c",
+    "width": 880,
+    "height": 596,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2026.acl-long.583",
+    "title": "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning",
+    "authors": [
+      "Sikuan Yan",
+      "Xiufeng Yang",
+      "Zuchao Huang",
+      "Ercong Nie",
+      "Zifeng Ding",
+      "Zonggen Li",
+      "Xiaowen Ma",
+      "Jinhe Bi",
+      "Kristian Kersting",
+      "Jeff Z. Pan",
+      "Hinrich Schuetze",
+      "Volker Tresp",
+      "Yunpu Ma"
+    ],
+    "paper_url": "https://aclanthology.org/2026.acl-long.583/",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "8190e288ee0dd0faa723f326d1c2a2961eeb0325e30cf32f3c0acef9faf7ac9d",
+    "width": 1820,
+    "height": 672,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  },
+  {
+    "id": "2026.acl-long.370",
+    "title": "Mem2ActBench: A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented Autonomous Agents",
+    "authors": [
+      "Yiting Shen",
+      "Kun Li",
+      "Wei Zhou",
+      "Songlin Hu"
+    ],
+    "paper_url": "https://aclanthology.org/2026.acl-long.370/",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "e37e10fe8c50df81e9fb7268ae16797775a5101db17471da2094b5de091a98fc",
+    "width": 880,
+    "height": 696,
+    "transformations": "Only surrounding paper text and publisher caption omitted; complete original figure, all panels, labels, legends, axes and scientific colours retained."
+  }
+]

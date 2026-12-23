@@ -1,0 +1,689 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>timeline</title><link rel="stylesheet" href="style.css"><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究导读</a><a href="benchmarks.html">数据与指标</a><a href="README.md">GitHub README</a></nav><span id="论文时间线"></span><h1>论文时间线</h1>
+<p><a href="awesome.html">返回论文目录</a></p>
+<p>首次公开和正式发表年月分别记录。同一研究的预印本与会议版本合并。</p>
+<table>
+<thead>
+<tr>
+<th>首次公开 / 发表或会期</th>
+<th>论文</th>
+<th>方法增量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022-10 / 2023-05</td>
+<td><a href="paper-notes.html#paper-2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a></td>
+<td>交替生成推理与行动，让工具返回的信息参与后续决策。</td>
+</tr>
+<tr>
+<td>2023-03 / 2023-12</td>
+<td><a href="paper-notes.html#paper-2303.11366">Reflexion: Language Agents with Verbal Reinforcement Learning</a></td>
+<td>将任务反馈转为文字反思，并在后续尝试中复用。</td>
+</tr>
+<tr>
+<td>2023-05 / 2024-03</td>
+<td><a href="paper-notes.html#paper-2305.16291">Voyager: An Open-Ended Embodied Agent with Large Language Models</a></td>
+<td>把探索、代码技能库和执行反馈形成持续学习闭环。</td>
+</tr>
+<tr>
+<td>2023-08 / 2024-03</td>
+<td><a href="paper-notes.html#paper-2308.10144">ExpeL: LLM Agents Are Experiential Learners</a></td>
+<td>从训练任务的成功与失败经验提取文字insight，再在新任务中检索复用。</td>
+</tr>
+<tr>
+<td>2023-10 / —</td>
+<td><a href="paper-notes.html#paper-2310.08560">MemGPT: Towards LLMs as Operating Systems</a></td>
+<td>通过不同记忆层之间的数据移动扩展有限上下文。</td>
+</tr>
+<tr>
+<td>2024-02 / 2024-08</td>
+<td><a href="paper-notes.html#paper-2402.17753">Evaluating Very Long-Term Conversational Memory of LLM Agents</a></td>
+<td>以长时间、多会话对话测试问答、事件总结与多模态响应。</td>
+</tr>
+<tr>
+<td>2024-10 / 2025-04</td>
+<td><a href="paper-notes.html#paper-2410.10813">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</a></td>
+<td>分别测试提取、多会话推理、时间、知识更新与拒答能力。</td>
+</tr>
+<tr>
+<td>2025-02 / 2025-12</td>
+<td><a href="paper-notes.html#paper-2502.12110">A-MEM: Agentic Memory for LLM Agents</a></td>
+<td>以结构化笔记及动态链接，让新记忆改变已有记忆组织。</td>
+</tr>
+<tr>
+<td>2025-04 / —</td>
+<td><a href="paper-notes.html#paper-2504.07079">SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills</a></td>
+<td>逐网站自探索并将成功交互封装为参数化Playwright API，通过LLM参数测试与调试完善；检索时按前置条件过滤，可把GPT-4o生成的固定API库交给GPT-4o-mini复用。</td>
+</tr>
+<tr>
+<td>2025-06 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2506.01442">Agentic Episodic Control</a></td>
+<td>LLM语义抽象经固定encoder索引历史最高回报状态—动作；LLM关键状态识别触发k1情景动作，否则用World-Graph探索。</td>
+</tr>
+<tr>
+<td>2025-06 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2506.15841">MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents</a></td>
+<td>RL联合学习文本内部状态的压缩与下一行动，旧轮次截断；以二维注意力重建生成时可见上下文，并屏蔽外部信息token的策略梯度。</td>
+</tr>
+<tr>
+<td>2025-07 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2507.02259">MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent</a></td>
+<td>查询条件化分段读取文档并覆写1024token文本记忆；Multi-Conv DAPO把终局回报优势用于同样本多段对话，32K合成与60K混合课程训练；v2另测LongBench摘要ROUGE recall，并分析覆盖、丢关键事实与首因偏差。</td>
+</tr>
+<tr>
+<td>2025-08 / —</td>
+<td><a href="paper-notes.html#paper-2508.16153">Memento: Fine-tuning LLM Agents without Fine-tuning LLMs</a></td>
+<td>将深度研究建模为记忆增强决策，以案例选择、反馈写入与检索改善行动。</td>
+</tr>
+<tr>
+<td>2025-08 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2026.acl-long.583">Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</a></td>
+<td>用终局问答奖励分别训练CRUD记忆管理器和记忆蒸馏答案代理，PPO/GRPO交替冻结另一组件；可用少量QA监督学习存储及利用。</td>
+</tr>
+<tr>
+<td>2025-09 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2509.24704">MemGen: Weaving Generative Latent Memory for Self-Evolving Agents</a></td>
+<td>冻结reasoner，分别训练LoRA trigger与weaver，在分隔符边界决定是否生成K个潜在token注入；SFT/GRPO weaver、随机/全边界trigger对照及跨域/顺序训练；对潜在序列聚类后做整段过滤干预并人工标失败类型。</td>
+</tr>
+<tr>
+<td>2025-09 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-wei26ac">A-MemGuard: A Proactive Defense Framework For LLM-Based Agent Memory</a></td>
+<td>冻结任务LLM，逐记忆生成实体关系推理链，以共识加安全审计筛选，再保存异常路径为独立负面教训、执行前检索警示。</td>
+</tr>
+<tr>
+<td>2025-10 / 2026-04</td>
+<td><a href="paper-notes.html#paper-or-RWjEf9PdiJ">TokMem: One-Token Procedural Memory for Large Language Models</a></td>
+<td>扩词表并训练输入/输出共享的程序embedding，以模型自身路由和串接；新增embedding范数校准缓解旧token被压制。</td>
+</tr>
+<tr>
+<td>2025-10 / 2026-07</td>
+<td><a href="paper-notes.html#paper-or-BamDfCP5R3">From Interactions to Principles: Experience-Driven Self-Distillation for Evolving LLM Agents</a></td>
+<td>EvolveR交替冻结参数的成败原则提炼/语义去重/平滑效用修剪，与有参数GRPO在线学习；自然语言+triples关联轨迹，经验和知识各top3。</td>
+</tr>
+<tr>
+<td>2025-10 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2510.18866">LightMem: Lightweight and Efficient Memory-Augmented Generation</a></td>
+<td>LLMLingua2压缩、注意力与相似度交集分主题，缓冲阈值触发摘要入库；在线追加soft update，后以较晚时间相似条目构更新队列并行巩固；已有分段/压缩/缓冲对照与线上线下分账。</td>
+</tr>
+<tr>
+<td>2025-12 / 2026-12</td>
+<td><a href="paper-notes.html#paper-or-zb8jA9cOxq">How does RL Post-training Induce Skill Composition? A Case Study on Countdown</a></td>
+<td>用规范化表达式树区分更长题泛化与相同长度未见结构组合；近均衡pattern采样、留出整族、prefix表示/SFT及多骨干控制显示先出现后可靠、平衡树先学和右重结构困难。</td>
+</tr>
+<tr>
+<td>2025-12 / 2026-07</td>
+<td><a href="paper-notes.html#paper-or-qpkG0eKx4v">MemEvolve: Meta-Evolution of Agent Memory Systems</a></td>
+<td>用Encode/Store/Retrieve/Manage统一12类记忆方法，内环每候选空库积累，外环按表现/费用/时延Pareto排名和诊断重设计演化接口；已测模块冻结、随机/贪心搜索、重复试验、延长演化及固定架构跨任务/模型/框架。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.01885">Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents</a></td>
+<td>把LTM增改删与STM检索/摘要/过滤纳入同一参数化策略；HotpotQA三阶段暴露—干扰—任务课程和逐步GRPO训练，两骨干跨五基准测试，正式版另加基线ST/RL增强对照。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.02163">EverMemOS: A Self-Organizing Memory Operating System for Structured Long-Horizon Reasoning</a></td>
+<td>对话形成含episode/原子事实/限时foresight的MemCell，按语义/时间及冲突门限在线聚成MemScene并更新画像；场景引导检索与充分性判断/改写；正式版另有聚类和画像消融及按阶段token核算。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.02553">SimpleMem: Efficient Lifelong Memory for LLM Agents</a></td>
+<td>以LLM生成过滤将窗口对话转为消歧、绝对时间锚定的自包含事实，写入时会话内语义合成；联合语义/BM25/符号索引，按意图计划动态检索并按ID并集去重，已有三组件消融。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.02744">SYNAPSE: Empowering LLM Agents with Episodic-Semantic Memory via Spreading Activation</a></td>
+<td>在情景/语义双节点图上以BM25和稠密锚点初始化，传播、fan抑制、侧向竞争和时间衰减，再融合相似度/激活/PageRank；论文有微机制/架构消融、关闭gate、10%校准及低相似子集诊断；作者另发布明确改动的公开重实现。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2601.03192">MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory</a></td>
+<td>冻结LLM，维护意图—经验—标量效用三元组；先语义门控再融合标准化相似度和Q值，按环境终局奖励以EMA更新被注入记忆的效用。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.03236">MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents</a></td>
+<td>以共享事件节点上的语义/时间/LLM推断因果/实体关系构建多视图记忆；意图路由、RRF锚点和启发式beam遍历再线性化；快路径索引与慢路径关系巩固分离，已有删关系/删路由及单图对照。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2026.findings-acl.1535">Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory</a></td>
+<td>冻结任务模型，以Qwen3-4B副驾驶组合自然语言/KV/链/树表达，候选按任务成功和步长归一效用构造偏好，经SFT+DPO分训成功总结与失败反思；层级知识与副驾驶本身分别迁移。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2026.findings-acl.584">Grounding Agent Memory in Contextual Intent</a></td>
+<td>在线归纳目标scope、事件及实体类型，以结构对齐改写指代并生成snippet；查询映射同标签空间，按标签重叠数优先、语义平分排序；CAME以符号计划生成高干扰轨迹，已有结构/指代消融、同骨干与窗口敏感性。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2601.18510">Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates</a></td>
+<td>存储抽象状态—行动—折扣回报，以检索近邻估计候选优势并加到候选logit；支持索引token log-prob和语言置信替代，联合当前与历史候选，无梯度更新执行策略。</td>
+</tr>
+<tr>
+<td>2026-01 / —</td>
+<td><a href="paper-notes.html#paper-2601.21123">CUA-Skill: Develop Skills for Computer Using Agent</a></td>
+<td>以参数化GUI执行图和组合图表达技能，混合检索后重排、配置参数，并用历史执行结果及失败上下文辅助恢复。</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-mi26b">Darwinian Memory: A Training-Free Self-Regulating Memory System for GUI Agent Evolution</a></td>
+<td>用前置条件—目标索引可回放子轨迹，以复用频次、时效衰减、失败惩罚和冷启动保护形成生存值，配合肘点剪枝/扩容、风险抑制及更短成功轨迹原地变异替换。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2602.02007">Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation</a></td>
+<td>先分解事实/约束/状态更新并保留来源，再按稀疏—语义目标组织可回溯修订分组；高层覆盖/相关性选择后以不确定性引导回读，已有检索两阶段和split/merge消融，另披露构库与推理成本。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2602.02474">MemSkill: Learning and Evolving Memory Skills for Self-Evolving Agents</a></td>
+<td>冻结执行LLM，以PPO训练轻量控制器选择有序记忆操作技能；冻结设计器LLM依据困难问答与奖励周期性新增/修改技能，并以近期训练奖励回退。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2602.07755">Learning to Continually Learn via Meta-learning Agentic Memory Designs</a></td>
+<td>元代理在可执行记忆设计档案中采样、诊断、编程与最多三次运行错误修复，搜索子模块数据库及通用读取/更新编排；静态collection/deployment协议选设计，另测固定设计跨基座及允许内容更新的分布迁移。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2602.08234">SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</a></td>
+<td>教师从成功与失败轨迹蒸馏通用/任务技能，通用技能常驻并检索任务技能；先SFT再GRPO更新执行策略，利用验证失败递归扩展技能库。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-07</td>
+<td><a href="paper-notes.html#paper-or-BoiXvrwtdi">UMEM: Unified Memory Extraction and Management Framework for Generalizable Memory</a></td>
+<td>联合GRPO训练提取和ADD/UPDATE，冻结executor；在源题以外的语义邻域对比有/无候选的正确性与效率，最优动作持续更新bank。</td>
+</tr>
+<tr>
+<td>2026-02 / —</td>
+<td><a href="paper-notes.html#paper-2602.11243">Evaluating Memory Structure in LLM Agents</a></td>
+<td>构造账本、树、状态追踪与偏好聚合任务，区分主动组织记忆、结构提示与事实检索的能力。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.1299">Learning to Remember: End-to-End Training of Memory Agents for Long-Context Reasoning</a></td>
+<td>联合训练记忆维护与答题，将一次构建的状态库复用于多个后续问题。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2602.13530">REMem: Reasoning with Episodic Memory in Language Agent</a></td>
+<td>离线提取绝对时间事件gist与带时间限定三元事实，保留潜在矛盾并连为混合图；ReAct用语义/BM25、gist/实体上下文、时间过滤及聚合工具迭代，单步S与迭代I及结构/工具消融分开。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2602.15156">Panini: Continual Learning in Token Space via Structured Memory</a></td>
+<td>文档写为实体/事件QA网络，以BM25实体+稠密QA双索引和reranker一次规划后做B5链束搜索，只给回答模型QA证据；正式版补QA-only等控制、100题分阶段文档到达及独立构库/读时成本。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-he26am">Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks</a></td>
+<td>构造购物兼容、群体旅行、渐进搜索、形式推理中的显式子任务依赖，session隔离且每episode重置记忆、子任务间写回，联合测试历史经验对后续行动的作用。</td>
+</tr>
+<tr>
+<td>2026-02 / —</td>
+<td><a href="paper-notes.html#paper-2602.19320">Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations</a></td>
+<td>从结构与系统代价审视记忆评测，包括基准饱和、裁判敏感性与基座差异。</td>
+</tr>
+<tr>
+<td>2026-02 / —</td>
+<td><a href="paper-notes.html#paper-2602.20867">SoK: Agentic Skills -- Beyond Tool Use in LLM Agents</a></td>
+<td>沿技能全生命周期梳理表示、执行模式与治理风险，并讨论供应链及经验转技能攻击面。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-shen26ad">Structurally Aligned Subtask-Level Memory for Software Engineering Agents</a></td>
+<td>以任务相关功能类别及局部意图索引子任务经验，先类别过滤再Top1检索；同骨干提炼成功/避错经验并在线追加。</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-04</td>
+<td><a href="paper-notes.html#paper-2602.23008">Exploratory Memory-Augmented LLM Agent via Hybrid On- and Off-Policy Optimization</a></td>
+<td>同一策略从成败轨迹自生成tips，混合无记忆on-policy、带tips on-policy与去tips off-policy蒸馏，另配低概率稳定化与新颖性奖励。</td>
+</tr>
+<tr>
+<td>2026-02 / —</td>
+<td><a href="paper-notes.html#paper-2603.04448">SkillNet: Create, Evaluate, and Connect AI Skills</a></td>
+<td>把技能来源、能力契约和关系组织为可导航资产；Fabric先局部化候选，再探索任务Wiki选择技能集合，区分候选存在与完整选中。</td>
+</tr>
+<tr>
+<td>2026-02 / —</td>
+<td><a href="paper-notes.html#paper-2603.00718">SkillCraft: Can LLM Agents Learn to Use Tools Skillfully?</a></td>
+<td>在重复结构任务中自动组合、缓存并执行工具代码，分开测试平坦/嵌套技能、跨难度静态复用和跨模型复用。</td>
+</tr>
+<tr>
+<td>2026-03 / —</td>
+<td><a href="paper-notes.html#paper-2603.01145">AutoSkill: Experience-Driven Lifelong Learning via Skill Self-Evolution</a></td>
+<td>从用户侧交互约束提取显式技能，按混合检索结果决定新增、合并或丢弃，以版本化SKILL.md支持后续响应。</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2603.02766">EvoSkill: Automated Skill Discovery for Multi-Agent Systems</a></td>
+<td>冻结模型并按失败演化技能，以验证选优；终稿扩展到四类任务和多个执行器，并分别测试跨数据集与跨执行器复用。</td>
+</tr>
+<tr>
+<td>2026-03 / —</td>
+<td><a href="paper-notes.html#paper-2603.04549">Adaptive Memory Admission Control for LLM Agents</a></td>
+<td>把效用、文本支持、新颖性、时效和类型先验组合为线性准入分数，通过交叉验证选择权重与阈值。</td>
+</tr>
+<tr>
+<td>2026-03 / —</td>
+<td><a href="paper-notes.html#paper-2603.08561">RetroAgent: From Solving to Evolving via Retrospective Dual Intrinsic Feedback</a></td>
+<td>在GRPO策略训练中结合回顾进展奖励和反思教训，以语义、经验效用和UCB探索检索；另区分提示反思与训练反思器。</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2603.12056">XSkill: Continual Learning from Experience and Skills in Multimodal Agents</a></td>
+<td>从带图像与训练答案的多rollout中分别归纳行动经验和任务技能，以成功/失败跨轨迹批评及合并/修订/剪枝维护；推理时子任务检索并按当前图像改写经验、适配技能，另测跨任务和固定知识跨模型复用。</td>
+</tr>
+<tr>
+<td>2026-03 / —</td>
+<td><a href="paper-notes.html#paper-2603.17621">Complementary RL: Towards Efficient Experience-Driven Agent Learning</a></td>
+<td>异步共同训练actor和经验提取器；有经验/无经验rollout分别归一化优势，以后续任务成功奖励提取器，并支持合并和主动查询。</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2603.18718">MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution</a></td>
+<td>Meta-Thinker协调CRUD写入与H=3迭代查询；每会话J=5合成探针、top30临时记忆作答、失败诊断和SKIP/MERGE/INSERT修复。</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2603.22455">SkillRouter: Skill Routing for LLM Agents at Scale</a></td>
+<td>以有正文的技能输入训练标准两阶段检索/重排，结合近重复假负例过滤与listwise竞争；正文蒸馏描述和同37979训练对的metadata-only控制分别检验字段信息，另测固定checkpoint补充集与下游执行。</td>
+</tr>
+<tr>
+<td>2026-03 / —</td>
+<td><a href="paper-notes.html#paper-2603.25158">Trace2Skill: Distill Trajectory-Local Lessons into Transferable Agent Skills</a></td>
+<td>冻结agent产生成功/失败轨迹，分别诊断并并行提出补丁，再层次合并为统一技能目录；在模型规模、模型族和任务域间测试静态迁移。</td>
+</tr>
+<tr>
+<td>— / 2026-04</td>
+<td><a href="paper-notes.html#paper-or-FtdbdoGbk3">Memento: Toward an All-Day Proactive Assistant for Ultra-Long Streaming Video</a></td>
+<td>以动态视觉记忆和时间步对齐注意力，学习在长视频流中何时主动回应。</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2604.01687">CoEvoSkills: Self-Evolving Agent Skills via Co-Evolutionary Verification</a></td>
+<td>独立会话的替代验证器以输入与产物生成测试，在替代测试通过后调用隐藏oracle，并以失败信号触发更严格测试和技能修订。</td>
+</tr>
+<tr>
+<td>2026-04 / —</td>
+<td><a href="paper-notes.html#paper-2604.04804">SkillX: Automatically Constructing Skill Knowledge Bases for Agents</a></td>
+<td>从轨迹构建规划、功能、原子三级技能，迭代合并筛选并探索补充；用伪计划改写检索查询，再筛选实际供执行的技能。</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-07</td>
+<td><a href="paper-notes.html#paper-2026.acl-long.1301">ImplicitMemBench: Measuring Unconscious Behavioral Adaptation in Large Language Models</a></td>
+<td>从“能否回忆”转向“能否在干扰后首次正确行动”，区分三类行为适应。</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-07</td>
+<td><a href="paper-notes.html#paper-acl-2026.acl-long.952">Mem2Evolve: Towards Self-Evolving Agents via Co-Evolutionary Capability Expansion and Experience Distillation</a></td>
+<td>经验记忆指导工具与专家资产的创建和复用，执行后分别保留验证资产与成功/失败经验。</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2604.14572">Corpus2Skill: Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG</a></td>
+<td>离线将语料编译成有摘要、实体索引与交叉链接的目录，在线由代理导航并读取原文；技能是信息导航接口，并非学得的动作策略。</td>
+</tr>
+<tr>
+<td>2026-04 / 2026-07</td>
+<td><a href="paper-notes.html#paper-acl-2026.findings-acl.1337">From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents</a></td>
+<td>Memora以显式状态变更构造长期对话，FAMA同时衡量有效信息使用与过时记忆复用。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.02199">MEMAUDIT: An Exact Package-Oracle Evaluation Protocol for Budgeted Long-Term LLM Memory Writing</a></td>
+<td>冻结候选表示、证据覆盖、成本和互斥组，用精确B&amp;B及独立MILP构建写入质量分母；外部系统导出加入union候选，另用upper-pruned上界区分抽取潜力与预算选择。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.07313">When Stored Evidence Stops Being Usable: Scale-Conditioned Evaluation of Agent Memory</a></td>
+<td>固定答案证据、增加干扰会话，区分检索预算耗尽与预算内回答错误。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.20616">Auto-Dreamer: Learning Offline Memory Consolidation for Language Agents</a></td>
+<td>冻结任务代理、写入器和检索，训练Qwen3-14B离线整合器，将选定只读区域及来源轨迹归纳为替换集。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2608.02613">MemArena: An Ego-Centric Benchmark for On-Device Agentic Personal Memory Assistants at Scale</a></td>
+<td>单世界MASim同时生成自我视角历史与来源指针，六维区分回忆、跨会话推理、拒答与权限。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.21768">Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents</a></td>
+<td>共享参数抽取器/管理器交替分块构建记忆，以终局全局回报加同一中间记忆起点的局部会话重采样训练；按调用长度归一化，并用8→16→32会话课程稳定优化。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.25535">Personalize-then-Store: Benchmarking and Learning Personalized Memory for Long-Horizon Agents</a></td>
+<td>研究哪些会话值得为特定用户长期保存，并检验画像变化后的门控失效。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.1326">PEAM: Parametric Embodied Agent Memory for Continual Skill Learning via Internalization of Experience in Minecraft</a></td>
+<td>通过失败—修正轨迹训练隔离LoRA，把经验证的Minecraft经验内化为可执行技能。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2605.29341">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></td>
+<td>将多模态历史按写入、状态维护、证据检索、使用四阶段观测；整合演化世界与已有行动轨迹，提供金记忆/更新/干扰点和分阶段QA，比较长上下文、人工管线和harness。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2606.00619">MemPro: Agentic Memory Systems as Evolvable Programs</a></td>
+<td>把可执行构建/检索/整合/答题程序及提示作为版本树节点，以训练子集日志选择父版本，经EDIT/DEBUG/TERMINATE扩展和训练集评估形成子版本；已有无代码、链式、单轮及单次编辑消融，并固定演化程序跨执行模型。</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-07</td>
+<td><a href="paper-notes.html#paper-or-4ARH5kZrgz">ExpWeaver: LLM Agents Learn from Experience via Latent RAG</a></td>
+<td>先将成败轨迹文字总结，以同一LLM末token隐藏态作单向量索引；逐解码步cosine top3、可学习query跨注意力聚合与门控残差融合。</td>
+</tr>
+<tr>
+<td>2026-06 / —</td>
+<td><a href="paper-notes.html#paper-2606.02461">AgentCL: Toward Rigorous Evaluation of Continual Learning in Language Agents</a></td>
+<td>用明确的任务复用关系与两遍协议，分开检验经验收益、稳定复用和独立任务上的负迁移。</td>
+</tr>
+<tr>
+<td>2026-06 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.2188">Unified Context Evolution for LLM Agents</a></td>
+<td>用四类经验单元、使用评分与清理机制，管理经验库的生成、检索和演化。</td>
+</tr>
+<tr>
+<td>2026-06 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-ji26d">Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents</a></td>
+<td>Cue为关键词节点、Tag为typed relation属性、Content含episode/semantic/topic；LLM根据累积证据选择正反向图遍历、路由剪枝与停止，已有结构×主动推理消融及深广预算扫描。</td>
+</tr>
+<tr>
+<td>2026-06 / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-cai26b">From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory</a></td>
+<td>冻结玩家，训练Identification/Maintenance/Guidance三段文本记忆生成器；轮级GRPO以随后一局回报做代理，不除标准差，控制同组牌局。</td>
+</tr>
+<tr>
+<td>2026-06 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.1657">Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents</a></td>
+<td>在在线Web任务中汇总actor与诱导/检索/验证的全部LLM token，将10步增强模块与15步及树裁剪vanilla比较；另测相同裁剪、更高步数及三运行任务级Any/All稳定性。</td>
+</tr>
+<tr>
+<td>— / 2026-07</td>
+<td><a href="paper-notes.html#paper-2026.acl-long.370">Mem2ActBench: A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented Autonomous Agents</a></td>
+<td>以ToolACE/BFCL及OASST1重建历史，生成带来源的事实演化链并反向构造省略关键参数的工具请求，分离检索、参数装配、工具选择及交互澄清诊断。</td>
+</tr>
+<tr>
+<td>— / 2026-07</td>
+<td><a href="paper-notes.html#paper-pmlr-v306-wang26cv">LightWM: Training-Free Hierarchical Working Memory for Small Language Model Agents</a></td>
+<td>以固定任务族schema定义子目标顺序及接口，global/local状态按边界传递；每步SLM updater产允许patch、executor行动，RETURN非空触发确定性切换。</td>
+</tr>
+<tr>
+<td>— / 2026-07</td>
+<td><a href="paper-notes.html#paper-acl-2026.findings-acl.250">EMA: An Episodic Memory Agent for Efficient and Selective Memory</a></td>
+<td>在构建记忆前筛选输入，减少无用写入，再用情景单元及关联支持回答。</td>
+</tr>
+<tr>
+<td>— / 2026-07</td>
+<td><a href="paper-notes.html#paper-acl-2026.acl-long.1728">Beyond Markovian Forgetfulness: Episodic Memory for Reasoning-Intensive Retrieval</a></td>
+<td>记住同一检索任务走过的状态，减少重复查询造成的推理循环。</td>
+</tr>
+<tr>
+<td>— / 2026-07</td>
+<td><a href="paper-notes.html#paper-acl-2026.findings-acl.320">PerMemSafe: Benchmarking Implicit Personalized Safety of Long-Horizon Self-Evolving Agents</a></td>
+<td>以隐含风险及风险解除任务诊断长期记忆，SentinelMem用事实状态转移保留风险演变线索。</td>
+</tr>
+<tr>
+<td>2026-07 / 2026-12</td>
+<td><a href="paper-notes.html#paper-or-yghv7C3L8K">Procedural Memory Distillation: Online Reflection for Self-Improving Language Models</a></td>
+<td>将训练中的成功与失败经验蒸馏进策略权重，使最终学生无需外部记忆推理。</td>
+</tr>
+<tr>
+<td>2026-07 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2607.10608">The Compliance Trap: Diagnosing How AI Agents Consume Conflicting Memory</a></td>
+<td>固定有益/冲突/同网站跨任务文字和出现时序，以同seed无记忆配对轨迹诊断进入、传播和恢复；分别报告首次推荐服从与同条件子集上的损害，构建已知正确/陷阱路径的MemTrapBench。</td>
+</tr>
+<tr>
+<td>2026-07 / —</td>
+<td><a href="paper-notes.html#paper-2607.26637">Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability</a></td>
+<td>在统一文件存储上分离管理、搜索和执行角色，对照原文日志、改目录、重组及在线整理，分别检查回答、搜索代价和持续维护。</td>
+</tr>
+<tr>
+<td>2026-08 / —</td>
+<td><a href="paper-notes.html#paper-2608.03509">SkillJack: Persistent Skill Backdoors in Self-Evolving Agents</a></td>
+<td>比较不可信经验被编译为持久技能前后的可检测性、删除源记录后的残留，以及路由和初步防护在两种技能系统中的表现。</td>
+</tr>
+<tr>
+<td>2026-08 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.2221">MemWM: Memory-Augmented Text-Based World Model</a></td>
+<td>分别为状态预测和行动选择提供记忆，用结构化状态保真度检验规划中的事实错误。</td>
+</tr>
+<tr>
+<td>2026-08 / —</td>
+<td><a href="paper-notes.html#paper-2608.12888">When Your Agent Opens the Chat App: Agent-Controlled Search over Raw Chat Logs Rivals Structured Memory</a></td>
+<td>保留原始聊天，以词法索引和会话、邻近上下文、时间及去重控制支持多轮查询，再由独立阶段基于证据答题。</td>
+</tr>
+<tr>
+<td>2026-08 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.1141">When Not to Imitate: Boundary-Aware Skill Memory for Reliable Tool-Use LLM Agents</a></td>
+<td>为成功过程增加适用、风险、规避及恢复字段，按状态暴露边界，并配合运行时检查/局部修复；用固定提示下的边界注意力屏蔽检验错误工具偏好机制。</td>
+</tr>
+<tr>
+<td>2026-08 / —</td>
+<td><a href="paper-notes.html#paper-2608.25776">EVOMAL: Self-Poisoning in Self-Evolving Coding Agents</a></td>
+<td>区分直接调用与模仿后重新编写并持久化的传播路径，以固定库单轮、滚动替换及移除种子实验检查派生技能是否继续传播。</td>
+</tr>
+<tr>
+<td>2026-08 / —</td>
+<td><a href="paper-notes.html#paper-2608.29605">Hindsight Memory-PRM: Supervising Memory Management with Auditable Hindsight Credit</a></td>
+<td>以检索、引用和固定读者下删除再答构造分层存在性信用，沿版本链传给操作，并用操作专属critic与GRPO联合训练记忆管理策略。</td>
+</tr>
+<tr>
+<td>2026-09 / —</td>
+<td><a href="paper-notes.html#paper-2609.10263">What Should an Agent Forget? Separating What Is Stored from What Is Used</a></td>
+<td>保留原始历史，按查询重新提取证据，用语义槽与替代关系控制当前视图，历史意图可重新纳入旧值，再用共享选择器和贪心装包生成回答上下文。</td>
+</tr>
+<tr>
+<td>2026-09 / —</td>
+<td><a href="paper-notes.html#paper-2609.11060">Grounding Agent Memory: Environment-Probing Curation for Enterprise Agents</a></td>
+<td>冻结任务代理与记忆接口，仅给任务结束后的整理器只读环境工具，探测候选规则及失效前提，再创建、限定、更新或删除记忆，下一任务前完成提交。</td>
+</tr>
+<tr>
+<td>2026-09 / 2026-10</td>
+<td><a href="paper-notes.html#paper-2609.12655">LifeMem: Enabling Lifelong Experience Reuse for LLM Agents</a></td>
+<td>以工作流聚类连接具体轨迹与抽象技能，支持跨环境经验复用。</td>
+</tr>
+<tr>
+<td>2026-09 / —</td>
+<td><a href="paper-notes.html#paper-2609.27334">Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents</a></td>
+<td>存储经质量门控接受的原始轨迹，在读取时按新任务生成临时指导；只训练整理器并冻结执行器，以本任务奖励监督当前指导而缩短反馈链。</td>
+</tr>
+<tr>
+<td>2026-09 / —</td>
+<td><a href="paper-notes.html#paper-2609.32521">MemAgent: Learning to Manage Heterogeneous Memory Providers for LLM Agents</a></td>
+<td>对13个长期记忆provider做内容预览，在任务前路由、任务中门控短期记忆、任务后选择写入目标；通过强制探索和按阶段筛选的监督数据训练4B路由器。</td>
+</tr>
+<tr>
+<td>2026-09 / —</td>
+<td><a href="paper-notes.html#paper-2609.34545">Remember Before You're Asked: MemDream for Self-Probing Memory Evolution</a></td>
+<td>以Dreamer主动生成源记忆支撑的探针，Analyst诊断四类检索失败，Consolidator提取、合并、综合或软降权；三LoRA角色经SFT/GRPO后在部署时仅改外部记忆。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.1637">From Memory to Skills: Evidence-Grounded Governance for Long-Horizon LLM Agents</a></td>
+<td>将证据trace、跨episode策略及环境认知分层，经支持、启发式增益和稳定门槛后晶化为带来源、边界和可靠度的技能；冻结基座，以反思加终局反馈回填值并维护生命周期。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.775">Ask Only When Needed: Proactive Retrieval from Memory and Skills for Experience-Driven Lifelong Agents</a></td>
+<td>把检索作为策略动作，并将事实/情境、成功/失败/比较技能分五库；从相同前缀生成局部不检索续跑，以奖励差和步数差训练何时检索，同时更新策略及经验库。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.491">Dynamic Dual-Granularity Skill Bank for Agentic RL</a></td>
+<td>同任务同策略8条rollout分技能/基线两组，以组间成功差和轨迹相对基线回报更新任务/步骤技能效用，并加入GRPO奖励；失败反思、相似度/UCB排序与容量剪枝共同演化。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.emnlp-main.2100">TAME: A Trustworthy Test-Time Evolution of Agent Memory with Systematic Benchmarking</a></td>
+<td>冻结模型，共享记忆按语义门控和历史效用检索；Evaluator依终局结果/轨迹估计每条记忆贡献，按贡献加权更新Q，并为成功策略或失败教训附可信度注记。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.507">TimlMemBench: A Diagnostic Benchmark for Governed Use of Long-Term Memory in Dialogue Agents</a></td>
+<td>由审阅原始对话生成带来源锚点的事件/状态账本；分别测试统一候选池问答控制与原始摄入后的九类治理/激活行为，以当前事实、禁用内容与克制要求联合判分。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-2026.findings-emnlp.905">EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents</a></td>
+<td>从代理真实游戏轨迹生成可验证问题，区分记忆能力与经历差异。</td>
+</tr>
+<tr>
+<td>— / 2026-10</td>
+<td><a href="paper-notes.html#paper-acl-2026.findings-emnlp.915">AEMAgent: Cognition-Inspired Active Memory Formation for Very-Long Video Understanding</a></td>
+<td>主动选择视频事件，以自问答丰富经验，并由预测偏差触发语义更新。</td>
+</tr>
+<tr>
+<td>2026-10 / —</td>
+<td><a href="paper-notes.html#paper-2610.02002">Mem++: Non-Destructive Memory for Long-Term Organizational LLM Agents</a></td>
+<td>完整保存带日期文档，写入不调用生成模型；读取前按as-of过滤，融合词法、标签和向量排序，版本选择交给回答器，主实验关闭整理。</td>
+</tr>
+<tr>
+<td>2026-10 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2610.09832">SkillForge: Co-Evolving Skills and Agents via Dynamic Skill Lifecycles</a></td>
+<td>预退役筛选同时改变SFT轨迹与种子库；随后GRPO和trial/active/stable/retired四态库联合演化，以累计episode成功率、使用门槛、降级/退役和教师变异管理技能。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.10439">Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction</a></td>
+<td>从独立用户—代理轨迹提取条件化经验，分可复用与受保护写入流，在PAIR/USER/AGENT/GLOBAL四种受众范围内检索、重新定域与合并。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.18856">Self-Improvement Memory Enables Continual Recursive Self-Improvement</a></td>
+<td>为harness优化器保留根因、编辑理由、预期与实测结果及模型/任务来源，在兼容任务或模型变化后从相同harness继续提议、筛选和记录修改；任务模型权重冻结。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.36142">Learning When Skills Work: Boundary-Aware Composition for LLM Agents</a></td>
+<td>以训练表现选主技能，从其他技能执行差异中抽取行为，在优化历史中找行为频率突变，配对比较收益/退化轨迹推断决策前条件，再将条件—行为对附加到主技能。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.39321">Preview-Guided Memory: Learning to Reread for Long-Context Reasoning</a></td>
+<td>先生成与问题无关的分块预览，再按问题选块并顺序更新记忆，以支持事实监督和RL训练选择器而冻结读取模型。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.39662">Agent Skills Under Change: A Lifecycle Benchmark and Coordinate-Guided Updates</a></td>
+<td>配对受影响与应保留任务，用事实、接口、执行边界和策略坐标定位更新并执行回放验收。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.39730">CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills</a></td>
+<td>每域分别构建用户偏好/功能技能库，学习检索器，以正确教师轨迹LoRA训练推荐器，并按五个失败案例一批修订技能。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.39847">Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop</a></td>
+<td>分离评价噪声、修复引入退化和跨轮收益丢失，以验证反馈、修复轮次和配对接受改善MemPro。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.40028">Certifying That an Agent Skill Helps: Anytime-Valid, Resubmission-Proof and Verifiable Admission for Skill Registries</a></td>
+<td>把配对隐藏变体测试、顺序证据、重复提交误差预算和可重算凭证组合成技能准入门。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.40585">When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift</a></td>
+<td>在记忆读取时重新验证只读前提证书，依据现场差异修复失效记忆和行动依据。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.40794">MemRR: Benchmarking Cross-Modal Referential Reasoning in Long-Term Multimodal Memory</a></td>
+<td>围绕视觉实体与跨轮指代关系构造对话及问答，检查引用解析、语义演化和跨会话证据整合，分别报告F1与双评判器分数。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.40860">GistPilot: Gist-Trace-Guided Adaptive Memory Access for Personalized LLMs</a></td>
+<td>先用固定长度KV前缀概括用户历史，再训练策略在直接回答、具体/粗粒度检索等路径间选择，使用候选路径rollout分配信用。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.40954">Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory</a></td>
+<td>在冻结检索之上训练一次前向的跨条目比较器，统一阈值筛除重复/过时轮次并在预算内组织证据。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.41263">TutorialGUI: Towards Generalizable GUI Agents via Tutorial-Driven Skill Learning</a></td>
+<td>从官方教程提取前置条件、参数和后置条件，通过GUI回放核准具体执行实例，再以向前/向后/横向探索扩充技能和知识卡。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.41270">WMem: Learning to Remember by Modeling Memory Dynamics with World Models</a></td>
+<td>联合预测记忆保留、修改和消失，用逐步预测反馈及损伤检查约束更新策略。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.41382">Deterministic Conflict Resolution for Shared Memory in Multi-Agent LLM Systems</a></td>
+<td>用来源核查、锁、历史信任和证据仲裁处理共享记忆冲突，无法区分时保留争议并拒决。</td>
+</tr>
+<tr>
+<td>2026-11 / —</td>
+<td><a href="paper-notes.html#paper-2611.41408">Programmatic Multimodal Memory: Learning to Read Long Videos with Code</a></td>
+<td>保留与原视频对齐的多尺度时间戳字幕/转录，由Root模型在持久REPL中编程过滤、批量调用子模型和按需查看原始帧。</td>
+</tr>
+<tr>
+<td>2026-11 / 2026-12</td>
+<td><a href="paper-notes.html#paper-2611.41580">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a></td>
+<td>统一比较图像、音频和视频记忆，分开测证据覆盖、条目相关性和最终回答。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.01503">DC-Bench: Does Agent Memory Keep What Decisions Depend On?</a></td>
+<td>构造当前观测相同但历史关键信息不同的成对轨迹，分别测记忆可恢复性与行动使用。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.01715">From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents</a></td>
+<td>追踪技能发现、阅读、代码使用到验证成功的转化链，用配对运行识别收益与退化。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.01942">KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory</a></td>
+<td>固定当前轮评判输入重新评价上轮记忆，将质量与惩罚分轴归一化并对轮间增量分配信用，辅以惩罚课程和对象级span信用。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.01955">When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs</a></td>
+<td>用显式结束信号暴露过程边界，仅在切换位置以轻量适配器修正候选记忆token的logits，提高连续程序调用可靠性。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.02283">Anchor: Amortized KV-Cache Compaction for Procedural Skills</a></td>
+<td>以带持续弱重构约束的在策略蒸馏训练KV发射器，并构建需要技能文档才能作答的工具调用评测。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.02290">GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots</a></td>
+<td>以同配置父子程序rollout和质量多样性搜索迭代控制器，将代码技能、经验及完整规划器积累为可复用库，并分开评估开发与冻结控制器。</td>
+</tr>
+<tr>
+<td>2026-12 / —</td>
+<td><a href="paper-notes.html#paper-2612.03541">Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge</a></td>
+<td>以BM25与语义相似混合检索事实schema，再批量关联和更新当前/历史单元，以结构化证据支持长期对话问答。</td>
+</tr>
+</tbody>
+</table></main></body></html>

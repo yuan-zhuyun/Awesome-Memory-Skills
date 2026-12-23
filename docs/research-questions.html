@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究问题与已有证据</title><style>body{margin:0;background:#fff;color:#1f2328;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1100px;box-sizing:border-box;margin:32px auto;padding:24px 40px;border:1px solid #d1d9e0;border-radius:6px}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:1.5em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{padding:6px 13px;border:1px solid #d1d9e0}tr:nth-child(2n){background:#f6f8fa}code,pre{background:#f6f8fa}pre{padding:16px;overflow:auto}img{max-width:100%}li+li{margin-top:.35em}a[id],h2,h3{scroll-margin-top:24px}@media(max-width:700px){main{margin:0;padding:16px;border:0}}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="../README.html">返回论文目录</a></p>
+<h1 id="研究问题与已有证据">研究问题与已有证据</h1>
+<p>智能体持续学习的关键，不仅是把经验保存下来，还包括经验何时转化为技能、技能何时应被调用，以及旧技能失效后如何发现和修复。下面围绕这些问题比较已有机制，避免将不同模块的收益混为一谈。</p>
+<h2 id="情境证据与行动程序如何连接">情境证据与行动程序如何连接</h2>
+<p><a href="https://arxiv.org/abs/2603.12056">XSkill</a> 区分行动层经验与任务层技能，并用视觉观测锚定提取和复用；<a href="https://arxiv.org/abs/2603.04448">SkillNet</a> 组织技能及其关系；<a href="https://arxiv.org/abs/2601.03236">MAGMA</a> 拆分不同关系视图。三者分别提供知识分工、技能组织和关系检索机制。</p>
+<p>这些机制并不自动说明“哪一次技能调用在什么条件下有用”。评测时可区分单独检索经验、单独检索技能、两路独立融合和显式关联检索，并固定候选数、工具和上下文预算。只有后者持续提供增量，才支持关联机制本身的价值，而不是更多上下文带来的收益。</p>
+<h2 id="技能应如何晋升失效和退役">技能应如何晋升、失效和退役</h2>
+<p><a href="https://arxiv.org/abs/2610.09832">SkillForge</a> 已明确采用试用、活跃、稳定和退役状态，<a href="https://aclanthology.org/2026.emnlp-main.491/">D2Skill</a> 以效用管理技能库，<a href="https://aclanthology.org/2026.emnlp-main.2188/">UCE</a> 根据使用结果更新和修剪经验单元。因此，设置生命周期状态已有直接先例。</p>
+<p>进一步需要辨别的是：适应度反映旧任务分布还是当前环境，模型版本变化后原技能是否重新验证，低频但关键的技能是否被误删，以及退役后能否恢复。长期表现应同时记录失效发现延迟、错误复用次数、维护成本和恢复成功率，而不只记录技能库变小了多少。</p>
+<h2 id="成功是否由技能本身造成">成功是否由技能本身造成</h2>
+<p><a href="https://aclanthology.org/2026.findings-emnlp.775/">ProactAgent</a> 从相同前缀比较有无检索的后续轨迹；<a href="https://aclanthology.org/2026.emnlp-main.491/">D2Skill</a> 比较同任务、同策略下带技能与不带技能的rollout组；<a href="https://arxiv.org/abs/2608.29605">Hindsight Memory-PRM</a> 使用受控删除与重新回答。这些机制的控制对象不同，不能一概视为逐条技能的因果验证。</p>
+<p>检验技能有效性时，还需排除两种解释：无论给哪条相似说明都会改善，或者更长提示与额外计算才是主要原因。无技能、相关技能、不适用技能及预算匹配条件分别回答不同问题；随机性较强的环境还需要配对种子或重复运行。</p>
+<h2 id="失败经验如何转为可迁移约束">失败经验如何转为可迁移约束</h2>
+<p><a href="https://arxiv.org/abs/2308.10144">ExpeL</a>、<a href="https://arxiv.org/abs/2603.02766">EvoSkill</a>、<a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a> 和 <a href="https://aclanthology.org/2026.findings-acl.1535/">MCMA</a> 都利用失败信息。<a href="https://aclanthology.org/2026.findings-emnlp.1326/">PEAM</a> 进一步通过失败—修正轨迹训练参数技能。</p>
+<p>关键区别在于失败被转成了什么：一条局部修复、通用步骤、适用边界，还是参数更新。失败原因若来自环境状态、工具版本或检索证据缺失，泛化成无条件规则可能制造新错误。可迁移性需要在改变错误表面形式、保留失败机制，以及改变机制但保留表面相似性的任务中分别验证。</p>
+<h2 id="跨模型迁移与技能组合是否稳定">跨模型迁移与技能组合是否稳定</h2>
+<p><a href="https://arxiv.org/abs/2504.07079">SkillWeaver</a> 研究可执行API共享，<a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a> 测试技能目录的跨规模和跨模型族迁移，<a href="https://arxiv.org/abs/2604.04804">SkillX</a> 研究强模型构建的层级技能库对其他代理的增益。它们不能被概括成“强模型技能一定适合弱模型”：工具接口、技能长度、模型对条件的理解和恢复能力都可能改变结果。</p>
+<p><a href="https://arxiv.org/abs/2611.36142">HBT</a> 则针对技能合并中的冲突、粒度差异和上下文不兼容，利用优化历史提取条件—行为对。这说明把多条高分技能拼在一起并不足够；组合过程还要明确前置条件、执行顺序、终止条件和冲突时的选择。</p>
+<h2 id="可信经验能否安全共享">可信经验能否安全共享</h2>
+<p><a href="https://arxiv.org/abs/2608.03509">SkillJack</a> 与 <a href="https://arxiv.org/abs/2608.25776">EvoMal</a> 表明，恶意内容可以经过经验归纳进入持久技能，即使源记录被清除仍可能保留影响。<a href="https://arxiv.org/abs/2611.10439">MixUA</a> 将经验划分到用户、代理及全局等不同共享范围，提供了兼顾迁移收益和隐私边界的评测方向。</p>
+<p>治理因此需要追踪派生关系：哪些技能来自一条经验，哪些组合又使用了这些技能。静态安全评分、源记录清理和执行权限限制各覆盖一部分问题；它们是否足以处理长期传播，需要用持续多轮、源记录撤回以及跨用户复用的任务单独验证。</p>
+<p>本文提出的是基于已有论文的比较问题与实验建议，不能代替对应条件下的实证结果。</p></main></body></html>

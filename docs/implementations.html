@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作者实现与技术入口</title><style>body{margin:0;background:#fff;color:#1f2328;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1100px;box-sizing:border-box;margin:32px auto;padding:24px 40px;border:1px solid #d1d9e0;border-radius:6px}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:1.5em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{padding:6px 13px;border:1px solid #d1d9e0}tr:nth-child(2n){background:#f6f8fa}code,pre{background:#f6f8fa}pre{padding:16px;overflow:auto}img{max-width:100%}li+li{margin-top:.35em}a[id],h2,h3{scroll-margin-top:24px}@media(max-width:700px){main{margin:0;padding:16px;border:0}}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="作者代码与技术入口">作者代码与技术入口</h1>
+<p><a href="../README.html">论文目录</a> · <a href="../data/protocol-register.csv">逐篇实验记录</a></p>
+<p>代码按对应论文组织；版本、方法与评测条件见逐篇说明。</p>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>作者代码</th>
+<th>方法与协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a></td>
+<td><a href="https://github.com/ysymyth/ReAct">Code</a></td>
+<td><a href="../paper-notes.html#2022-10-react-synergizing-reasoning-and-acting-in-language-models">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.11366">Reflexion: Language Agents with Verbal Reinforcement Learning</a></td>
+<td><a href="https://github.com/noahshinn/reflexion">Code</a></td>
+<td><a href="../paper-notes.html#2023-03-reflexion-language-agents-with-verbal-reinforcement-learning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2305.16291">Voyager: An Open-Ended Embodied Agent with Large Language Models</a></td>
+<td><a href="https://github.com/MineDojo/Voyager">Code</a></td>
+<td><a href="../paper-notes.html#2023-05-voyager-an-open-ended-embodied-agent-with-large-language-models">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.10144">ExpeL: LLM Agents Are Experiential Learners</a></td>
+<td><a href="https://github.com/LeapLabTHU/ExpeL">Code</a></td>
+<td><a href="../paper-notes.html#2023-08-expel-llm-agents-are-experiential-learners">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a></td>
+<td><a href="https://github.com/letta-ai/letta/tree/a0139b5fdc203f827168cb741c9f4fea3cec09bf">Code</a></td>
+<td><a href="../paper-notes.html#2023-10-memgpt-towards-llms-as-operating-systems">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2402.17753">Evaluating Very Long-Term Conversational Memory of LLM Agents</a></td>
+<td><a href="https://github.com/snap-research/locomo">Code</a></td>
+<td><a href="../paper-notes.html#2024-02-evaluating-very-long-term-conversational-memory-of-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2410.10813">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</a></td>
+<td><a href="https://github.com/xiaowu0162/LongMemEval">Code</a></td>
+<td><a href="../paper-notes.html#2024-10-longmemeval-benchmarking-chat-assistants-on-long-term-interactive-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.12110">A-MEM: Agentic Memory for LLM Agents</a></td>
+<td><a href="https://github.com/WujiangXu/A-mem">Code</a></td>
+<td><a href="../paper-notes.html#2025-02-a-mem-agentic-memory-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.07079">SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills</a></td>
+<td><a href="https://github.com/OSU-NLP-Group/SkillWeaver">Code</a></td>
+<td><a href="../paper-notes.html#2025-04-skillweaver-web-agents-can-self-improve-by-discovering-and-honing-skills">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.654/">Agentic Episodic Control</a></td>
+<td><a href="https://github.com/Xidong-Yang/Agentic_Episodic_Control">Code</a></td>
+<td><a href="../paper-notes.html#2025-06-agentic-episodic-control">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.15841">MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents</a></td>
+<td><a href="https://github.com/MIT-MI/MEM1">Code</a></td>
+<td><a href="../paper-notes.html#2025-06-mem1-learning-to-synergize-memory-and-reasoning-for-efficient-long-horizon-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2507.02259">MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent</a></td>
+<td><a href="https://github.com/BytedTsinghua-SIA/MemAgent">Code</a></td>
+<td><a href="../paper-notes.html#2025-07-memagent-reshaping-long-context-llm-with-multi-conv-rl-based-memory-agent">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.16153">Memento: Fine-tuning LLM Agents without Fine-tuning LLMs</a></td>
+<td><a href="https://github.com/Agent-on-the-Fly/Memento">Code</a></td>
+<td><a href="../paper-notes.html#2025-08-memento-fine-tuning-llm-agents-without-fine-tuning-llms">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.583/">Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</a></td>
+<td><a href="https://github.com/yansikuan/memory-r1">Code</a></td>
+<td><a href="../paper-notes.html#2025-08-memory-r1-enhancing-large-language-model-agents-to-manage-and-utilize-memories-via-reinforcement-learning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.24704">MemGen: Weaving Generative Latent Memory for Self-Evolving Agents</a></td>
+<td><a href="https://github.com/KANABOON1/MemGen">Code</a></td>
+<td><a href="../paper-notes.html#2025-09-memgen-weaving-generative-latent-memory-for-self-evolving-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wei26ac.html">A-MemGuard: A Proactive Defense Framework For LLM-Based Agent Memory</a></td>
+<td><a href="https://github.com/TangciuYueng/AMemGuard">Code</a></td>
+<td><a href="../paper-notes.html#2025-09-a-memguard-a-proactive-defense-framework-for-llm-based-agent-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10009482">TokMem: One-Token Procedural Memory for Large Language Models</a></td>
+<td><a href="https://github.com/MANGA-UOFA/TokMem">Code</a></td>
+<td><a href="../paper-notes.html#2025-10-tokmem-one-token-procedural-memory-for-large-language-models">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wu26bf.html">From Interactions to Principles: Experience-Driven Self-Distillation for Evolving LLM Agents</a></td>
+<td><a href="https://github.com/Edaizi/EvolveR">Code</a></td>
+<td><a href="../paper-notes.html#2025-10-from-interactions-to-principles-experience-driven-self-distillation-for-evolving-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.18866">LightMem: Lightweight and Efficient Memory-Augmented Generation</a></td>
+<td><a href="https://github.com/zjunlp/LightMem">Code</a></td>
+<td><a href="../paper-notes.html#2025-10-lightmem-lightweight-and-efficient-memory-augmented-generation">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://openreview.net/forum?id=zb8jA9cOxq">How does RL Post-training Induce Skill Composition? A Case Study on Countdown</a></td>
+<td><a href="https://github.com/princeton-pli/RL-skill-comp">Code</a></td>
+<td><a href="../paper-notes.html#2025-12-how-does-rl-post-training-induce-skill-composition-a-case-study-on-countdown">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/zhang26fa.html">MemEvolve: Meta-Evolution of Agent Memory Systems</a></td>
+<td><a href="https://github.com/bingreeky/MemEvolve">Code</a></td>
+<td><a href="../paper-notes.html#2025-12-memevolve-meta-evolution-of-agent-memory-systems">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.981/">Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents</a></td>
+<td><a href="https://github.com/y1y5/AgeMem">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-agentic-memory-learning-unified-long-term-and-short-term-memory-management-for-large-language-model-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.2125/">EverMemOS: A Self-Organizing Memory Operating System for Structured Long-Horizon Reasoning</a></td>
+<td><a href="https://github.com/EverMind-AI/EverMemOS">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-evermemos-a-self-organizing-memory-operating-system-for-structured-long-horizon-reasoning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/liu26dx.html">SimpleMem: Efficient Lifelong Memory for LLM Agents</a></td>
+<td><a href="https://github.com/aiming-lab/SimpleMem">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-simplemem-efficient-lifelong-memory-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.1108/">SYNAPSE: Empowering LLM Agents with Episodic-Semantic Memory via Spreading Activation</a></td>
+<td><a href="https://github.com/hq0709/synapse">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-synapse-empowering-llm-agents-with-episodic-semantic-memory-via-spreading-activation">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.03192">MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory</a></td>
+<td><a href="https://github.com/MemTensor/MemRL">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-memrl-self-evolving-agents-via-runtime-reinforcement-learning-on-episodic-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.1709/">MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents</a></td>
+<td><a href="https://github.com/FredJiang0324/MAGMA">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-magma-a-multi-graph-based-agentic-memory-architecture-for-ai-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.1535/">Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory</a></td>
+<td><a href="https://github.com/LiangThree/MCMA">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-learning-how-to-remember-a-meta-cognitive-management-method-for-structured-and-transferable-agent-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.584/">Grounding Agent Memory in Contextual Intent</a></td>
+<td><a href="https://github.com/Seattleyrz/contextual-intent">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-grounding-agent-memory-in-contextual-intent">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.18510">Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates</a></td>
+<td><a href="https://github.com/liushiliushi/JitRL">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-just-in-time-reinforcement-learning-continual-learning-in-llm-agents-without-gradient-updates">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.21123">CUA-Skill: Develop Skills for Computer Using Agent</a></td>
+<td><a href="https://github.com/microsoft/cua_skill">Code</a></td>
+<td><a href="../paper-notes.html#2026-01-cua-skill-develop-skills-for-computer-using-agent">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.02007">Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation</a></td>
+<td><a href="https://github.com/HU-xiaobai/xMemory">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-beyond-rag-for-agent-memory-retrieval-by-decoupling-and-aggregation">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.02474">MemSkill: Learning and Evolving Memory Skills for Self-Evolving Agents</a></td>
+<td><a href="https://github.com/ViktorAxelsen/MemSkill">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-memskill-learning-and-evolving-memory-skills-for-self-evolving-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.07755">Learning to Continually Learn via Meta-learning Agentic Memory Designs</a></td>
+<td><a href="https://github.com/zksha/alma">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-learning-to-continually-learn-via-meta-learning-agentic-memory-designs">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.08234">SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</a></td>
+<td><a href="https://github.com/aiming-lab/SkillRL">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-skillrl-evolving-agents-via-recursive-skill-augmented-reinforcement-learning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/ye26j.html">UMEM: Unified Memory Extraction and Management Framework for Generalizable Memory</a></td>
+<td><a href="https://github.com/ATH-MaaS/Marco-DeepResearch/tree/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/UMEM">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-umem-unified-memory-extraction-and-management-framework-for-generalizable-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.11243">Evaluating Memory Structure in LLM Agents</a></td>
+<td><a href="https://github.com/yandex-research/StructMemEval">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-evaluating-memory-structure-in-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1299/">Learning to Remember: End-to-End Training of Memory Agents for Long-Context Reasoning</a></td>
+<td><a href="https://github.com/ictnlp/unified-memory-agent">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-learning-to-remember-end-to-end-training-of-memory-agents-for-long-context-reasoning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.13530">REMem: Reasoning with Episodic Memory in Language Agent</a></td>
+<td><a href="https://github.com/intuit-ai-research/REMem">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-remem-reasoning-with-episodic-memory-in-language-agent">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/rajesh26a.html">Panini: Continual Learning in Token Space via Structured Memory</a></td>
+<td><a href="https://github.com/roychowdhuryresearch/gsw-memory">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-panini-continual-learning-in-token-space-via-structured-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/he26am.html">Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks</a></td>
+<td><a href="https://github.com/ZexueHe/MemoryArena">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-benchmarking-agent-memory-in-interdependent-multi-session-agentic-tasks">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.23008">Exploratory Memory-Augmented LLM Agent via Hybrid On- and Off-Policy Optimization</a></td>
+<td><a href="https://github.com/microsoft/agent-lightning/tree/f0a77cfad71e6222a3edb7dfc7a0f611bd231364/contrib/recipes/envs">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-exploratory-memory-augmented-llm-agent-via-hybrid-on--and-off-policy-optimization">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.04448">SkillNet: Create, Evaluate, and Connect AI Skills</a></td>
+<td><a href="https://github.com/zjunlp/SkillNet">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-skillnet-create-evaluate-and-connect-ai-skills">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.00718">SkillCraft: Can LLM Agents Learn to Use Tools Skillfully?</a></td>
+<td><a href="https://github.com/shiqichen17/SkillCraft">Code</a></td>
+<td><a href="../paper-notes.html#2026-02-skillcraft-can-llm-agents-learn-to-use-tools-skillfully">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.01145">AutoSkill: Experience-Driven Lifelong Learning via Skill Self-Evolution</a></td>
+<td><a href="https://github.com/ECNU-ICALK/AutoSkill">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-autoskill-experience-driven-lifelong-learning-via-skill-self-evolution">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.02766">EvoSkill: Automated Skill Discovery for Multi-Agent Systems</a></td>
+<td><a href="https://github.com/sentient-agi/EvoSkill">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-evoskill-automated-skill-discovery-for-multi-agent-systems">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.04549">Adaptive Memory Admission Control for LLM Agents</a></td>
+<td><a href="https://github.com/GuilinDev/Adaptive_Memory_Admission_Control_LLM_Agents">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-adaptive-memory-admission-control-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.08561">RetroAgent: From Solving to Evolving via Retrospective Dual Intrinsic Feedback</a></td>
+<td><a href="https://github.com/zhangxy-2019/RetroAgent">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-retroagent-from-solving-to-evolving-via-retrospective-dual-intrinsic-feedback">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.12056">XSkill: Continual Learning from Experience and Skills in Multimodal Agents</a></td>
+<td><a href="https://github.com/XSkill-Agent/XSkill">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-xskill-continual-learning-from-experience-and-skills-in-multimodal-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.17621">Complementary RL: Towards Efficient Experience-Driven Agent Learning</a></td>
+<td><a href="https://github.com/pUmpKin-Co/ComplementaryRL">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-complementary-rl-towards-efficient-experience-driven-agent-learning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2339/">MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution</a></td>
+<td><a href="https://github.com/ventr1c/memma">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-memma-coordinating-the-memory-cycle-through-multi-agent-reasoning-and-in-situ-self-evolution">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.22455">SkillRouter: Skill Routing for LLM Agents at Scale</a></td>
+<td><a href="https://github.com/zhengyanzhao1997/SkillRouter">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-skillrouter-skill-routing-for-llm-agents-at-scale">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.25158">Trace2Skill: Distill Trajectory-Local Lessons into Transferable Agent Skills</a></td>
+<td><a href="https://github.com/Qwen-Applications/Trace2Skill">Code</a></td>
+<td><a href="../paper-notes.html#2026-03-trace2skill-distill-trajectory-local-lessons-into-transferable-agent-skills">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/3b5f4587a0bdb81ecc6ce9d82320a5c2-Abstract-Conference.html">Memento: Toward an All-Day Proactive Assistant for Ultra-Long Streaming Video</a></td>
+<td><a href="https://github.com/XiangTodayEatsWhat/Memento">Code</a></td>
+<td><a href="../paper-notes.html#2026-04--发表-memento-toward-an-all-day-proactive-assistant-for-ultra-long-streaming-video">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.01687">CoEvoSkills: Self-Evolving Agent Skills via Co-Evolutionary Verification</a></td>
+<td><a href="https://github.com/Zhang-Henry/CoEvoSkills">Code</a></td>
+<td><a href="../paper-notes.html#2026-04-coevoskills-self-evolving-agent-skills-via-co-evolutionary-verification">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.04804">SkillX: Automatically Constructing Skill Knowledge Bases for Agents</a></td>
+<td><a href="https://github.com/zjunlp/SkillX">Code</a></td>
+<td><a href="../paper-notes.html#2026-04-skillx-automatically-constructing-skill-knowledge-bases-for-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.1301/">ImplicitMemBench: Measuring Unconscious Behavioral Adaptation in Large Language Models</a></td>
+<td><a href="https://github.com/qinchonghanzuibang/ImplicitMemBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-04-implicitmembench-measuring-unconscious-behavioral-adaptation-in-large-language-models">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.14572">Corpus2Skill: Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG</a></td>
+<td><a href="https://github.com/dukesun99/Corpus2Skill">Code</a></td>
+<td><a href="../paper-notes.html#2026-04-corpus2skill-distilling-enterprise-knowledge-into-navigable-agent-skills-for-qa-and-rag">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.1337/">From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents</a></td>
+<td><a href="https://github.com/geniesinc/Memora">Code</a></td>
+<td><a href="../paper-notes.html#2026-04-from-recall-to-forgetting-benchmarking-long-term-memory-for-personalized-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.02199">MEMAUDIT: An Exact Package-Oracle Evaluation Protocol for Budgeted Long-Term LLM Memory Writing</a></td>
+<td><a href="https://github.com/nishant7309/memaudit-artifact-neurips26">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-memaudit-an-exact-package-oracle-evaluation-protocol-for-budgeted-long-term-llm-memory-writing">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.07313">When Stored Evidence Stops Being Usable: Scale-Conditioned Evaluation of Agent Memory</a></td>
+<td><a href="https://github.com/AndyLu666/memory-at-scale">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-when-stored-evidence-stops-being-usable-scale-conditioned-evaluation-of-agent-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.02613">MemArena: An Ego-Centric Benchmark for On-Device Agentic Personal Memory Assistants at Scale</a></td>
+<td><a href="https://github.com/dereksodo/MemArena-Bench">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-memarena-an-ego-centric-benchmark-for-on-device-agentic-personal-memory-assistants-at-scale">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.21768">Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents</a></td>
+<td><a href="https://github.com/ahmedehabb/Memory-R2">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-memory-r2-fair-credit-assignment-for-long-horizon-memory-augmented-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.25535">Personalize-then-Store: Benchmarking and Learning Personalized Memory for Long-Horizon Agents</a></td>
+<td><a href="https://github.com/yeonjun-in/PerMemBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-personalize-then-store-benchmarking-and-learning-personalized-memory-for-long-horizon-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.29341">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></td>
+<td><a href="https://github.com/UCSB-AI/WorldMemArena">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-worldmemarena-evaluating-multimodal-agent-memory-through-actionworld-interaction">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1364/">MemPro: Agentic Memory Systems as Evolvable Programs</a></td>
+<td><a href="https://github.com/wanghai673/MemPro">Code</a></td>
+<td><a href="../paper-notes.html#2026-05-mempro-agentic-memory-systems-as-evolvable-programs">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/ji26d.html">Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents</a></td>
+<td><a href="https://github.com/Ji-shuo/MRAgent">Code</a></td>
+<td><a href="../paper-notes.html#2026-06-memory-is-reconstructed-not-retrieved-graph-memory-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1657/">Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents</a></td>
+<td><a href="https://github.com/ServiceNow/budget-constrained-web-agents">Code</a></td>
+<td><a href="../paper-notes.html#2026-06-are-online-skill-and-memory-modules-always-worth-their-tokens-a-budget-constrained-study-of-web-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.370/">Mem2ActBench: A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented Autonomous Agents</a></td>
+<td><a href="https://github.com/Cantaloupe-M/Mem2ActBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-07--发表-mem2actbench-a-benchmark-for-evaluating-long-term-memory-utilization-in-task-oriented-autonomous-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wang26cv.html">LightWM: Training-Free Hierarchical Working Memory for Small Language Model Agents</a></td>
+<td><a href="https://github.com/BloomChant/LightWM">Code</a></td>
+<td><a href="../paper-notes.html#2026-07--发表-lightwm-training-free-hierarchical-working-memory-for-small-language-model-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.250/">EMA: An Episodic Memory Agent for Efficient and Selective Memory</a></td>
+<td><a href="https://github.com/Hongyi4221/EMA">Code</a></td>
+<td><a href="../paper-notes.html#2026-07--发表-ema-an-episodic-memory-agent-for-efficient-and-selective-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.1728/">Beyond Markovian Forgetfulness: Episodic Memory for Reasoning-Intensive Retrieval</a></td>
+<td><a href="https://github.com/ldilab/EMR">Code</a></td>
+<td><a href="../paper-notes.html#2026-07--发表-beyond-markovian-forgetfulness-episodic-memory-for-reasoning-intensive-retrieval">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.320/">PerMemSafe: Benchmarking Implicit Personalized Safety of Long-Horizon Self-Evolving Agents</a></td>
+<td><a href="https://github.com/Greysahy/permemsafe">Code</a></td>
+<td><a href="../paper-notes.html#2026-07--发表-permemsafe-benchmarking-implicit-personalized-safety-of-long-horizon-self-evolving-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.10608">The Compliance Trap: Diagnosing How AI Agents Consume Conflicting Memory</a></td>
+<td><a href="https://github.com/Schuture/Compliance-Trap">Code</a></td>
+<td><a href="../paper-notes.html#2026-07-the-compliance-trap-diagnosing-how-ai-agents-consume-conflicting-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.03509">SkillJack: Persistent Skill Backdoors in Self-Evolving Agents</a></td>
+<td><a href="https://github.com/Tencent/AI-Infra-Guard/tree/main/Research/SkillJack">Code</a></td>
+<td><a href="../paper-notes.html#2026-08-skilljack-persistent-skill-backdoors-in-self-evolving-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.12655">LifeMem: Enabling Lifelong Experience Reuse for LLM Agents</a></td>
+<td><a href="https://github.com/BITHLP/LifeMem">Code</a></td>
+<td><a href="../paper-notes.html#2026-09-lifemem-enabling-lifelong-experience-reuse-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.32521">MemAgent: Learning to Manage Heterogeneous Memory Providers for LLM Agents</a></td>
+<td><a href="https://github.com/WalkerWorldPeace/MemAgent">Code</a></td>
+<td><a href="../paper-notes.html#2026-09-memagent-learning-to-manage-heterogeneous-memory-providers-for-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1637/">From Memory to Skills: Evidence-Grounded Governance for Long-Horizon LLM Agents</a></td>
+<td><a href="https://github.com/MemTensor/MemOS/tree/main/apps/memos-local-plugin">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-from-memory-to-skills-evidence-grounded-governance-for-long-horizon-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.491/">Dynamic Dual-Granularity Skill Bank for Agentic RL</a></td>
+<td><a href="https://github.com/TU2021/D2Skill-AgenticRL">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-dynamic-dual-granularity-skill-bank-for-agentic-rl">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2100/">TAME: A Trustworthy Test-Time Evolution of Agent Memory with Systematic Benchmarking</a></td>
+<td><a href="https://github.com/SII-YUCHENG2002/tame_code">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-tame-a-trustworthy-test-time-evolution-of-agent-memory-with-systematic-benchmarking">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.507/">TimlMemBench: A Diagnostic Benchmark for Governed Use of Long-Term Memory in Dialogue Agents</a></td>
+<td><a href="https://github.com/lyirs/TimlMemBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-timlmembench-a-diagnostic-benchmark-for-governed-use-of-long-term-memory-in-dialogue-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.905/">EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents</a></td>
+<td><a href="https://github.com/InternLM/EMemBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-emembench-interactive-benchmarking-of-episodic-memory-for-vlm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.915/">AEMAgent: Cognition-Inspired Active Memory Formation for Very-Long Video Understanding</a></td>
+<td><a href="https://github.com/ZxShane/AEMAgent">Code</a></td>
+<td><a href="../paper-notes.html#2026-10--发表-aemagent-cognition-inspired-active-memory-formation-for-very-long-video-understanding">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.02002">Mem++: Non-Destructive Memory for Long-Term Organizational LLM Agents</a></td>
+<td><a href="https://github.com/AIDAChip-Inc/mem-plus-plus">Code</a></td>
+<td><a href="../paper-notes.html#2026-10-mem-non-destructive-memory-for-long-term-organizational-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.09832">SkillForge: Co-Evolving Skills and Agents via Dynamic Skill Lifecycles</a></td>
+<td><a href="https://github.com/YuyaoGe/SkillForge">Code</a></td>
+<td><a href="../paper-notes.html#2026-10-skillforge-co-evolving-skills-and-agents-via-dynamic-skill-lifecycles">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.39730">CRAFTS: Candidate-Ranking Agent with Feedback-Refined Transferable Skills</a></td>
+<td><a href="https://github.com/ooYooYoo/CRAFTS_code">Code</a></td>
+<td><a href="../paper-notes.html#2026-11-crafts-candidate-ranking-agent-with-feedback-refined-transferable-skills">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.40028">Certifying That an Agent Skill Helps: Anytime-Valid, Resubmission-Proof and Verifiable Admission for Skill Registries</a></td>
+<td><a href="https://github.com/ncdingari/skill-admission-gate">Code</a></td>
+<td><a href="../paper-notes.html#2026-11-certifying-that-an-agent-skill-helps-anytime-valid-resubmission-proof-and-verifiable-admission-for-skill-registries">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.40954">Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory</a></td>
+<td><a href="https://github.com/Beichen-Hg/Vernier">Code</a></td>
+<td><a href="../paper-notes.html#2026-11-compare-before-you-pack-single-pass-joint-evidence-selection-for-long-term-conversational-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.41408">Programmatic Multimodal Memory: Learning to Read Long Videos with Code</a></td>
+<td><a href="https://github.com/Shadow-Weave/PMM">Code</a></td>
+<td><a href="../paper-notes.html#2026-11-programmatic-multimodal-memory-learning-to-read-long-videos-with-code">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.41580">OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory</a></td>
+<td><a href="https://github.com/jshmshijh/OmniMemBench">Code</a></td>
+<td><a href="../paper-notes.html#2026-11-omnimembench-towards-scalable-evaluation-of-long-term-omni-modal-agent-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fd1eff9dd295df50a41f2521942fa31d-Abstract.html">Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions</a></td>
+<td><a href="https://github.com/HUST-AI-HYZ/MemoryAgentBench">Code</a></td>
+<td><a href="batch-methods.html#2025-07-evaluating-memory-in-llm-agents-via-incremental-multi-turn-interactions">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.866/">Memp: Exploring Agent Procedural Memory</a></td>
+<td><a href="https://github.com/zjunlp/MemP">Code</a></td>
+<td><a href="batch-methods.html#2025-08-memp-exploring-agent-procedural-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.829/">Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution</a></td>
+<td><a href="https://github.com/agentscope-ai/ReMe">Code</a></td>
+<td><a href="batch-methods.html#2025-12-remember-me-refine-me-a-dynamic-procedural-memory-framework-for-experience-driven-agent-evolution">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.27/">How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior</a></td>
+<td><a href="https://github.com/yuplin2333/agent_memory_manage">Code</a></td>
+<td><a href="batch-methods.html#2025-05-how-memory-management-impacts-llm-agents-an-empirical-study-of-experience-following-behavior">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.423/">MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance</a></td>
+<td><a href="https://github.com/whyyyyy123/MemGuard">Code</a></td>
+<td><a href="batch-methods.html#2026-08-memguard-persisting-verifier-signals-for-llm-agent-memory-governance">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.824/">CLAG: Adaptive Memory Organization via Agent-Driven Clustering for Small Language Model Agents</a></td>
+<td><a href="https://github.com/dmis-lab/CLAG">Code</a></td>
+<td><a href="batch-methods.html#2026-03-clag-adaptive-memory-organization-via-agent-driven-clustering-for-small-language-model-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.152/">AMA: Adaptive Memory via Multi-Agent Collaboration</a></td>
+<td><a href="https://github.com/Sherlockwz/AMA">Code</a></td>
+<td><a href="batch-methods.html#2026-01-ama-adaptive-memory-via-multi-agent-collaboration">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.100/">Text2Mem: A Unified Memory Operation Language for Memory Operating System</a></td>
+<td><a href="https://github.com/MemTensor/text2mem">Code</a></td>
+<td><a href="batch-methods.html#2026-07-text2mem-a-unified-memory-operation-language-for-memory-operating-system">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.1973/">BMAM: Brain-inspired Multi-Agent Memory Framework</a></td>
+<td><a href="https://github.com/innovation64/BMAM">Code</a></td>
+<td><a href="batch-methods.html#2026-01-bmam-brain-inspired-multi-agent-memory-framework">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.127/">MemoBrain: Executive Memory as an Agentic Brain for Reasoning</a></td>
+<td><a href="https://github.com/qhjqhj00/MemoBrain">Code</a></td>
+<td><a href="batch-methods.html#2026-01-memobrain-executive-memory-as-an-agentic-brain-for-reasoning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10007887">ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory</a></td>
+<td><a href="https://github.com/google-research/reasoning-bank">Code</a></td>
+<td><a href="batch-methods.html#2025-09-reasoningbank-scaling-agent-self-evolving-with-reasoning-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10006595">Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs</a></td>
+<td><a href="https://github.com/mohammadtavakoli78/BEAM">Code</a></td>
+<td><a href="batch-methods.html#2025-10-beyond-a-million-tokens-benchmarking-and-enhancing-long-term-memory-in-llms">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008343">Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</a></td>
+<td><a href="https://github.com/ace-agent/ace">Code</a></td>
+<td><a href="batch-methods.html#2025-10-agentic-context-engineering-evolving-contexts-for-self-improving-language-models">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008829">AssoMem: Scalable Memory QA with Multi-Signal Associative Retrieval</a></td>
+<td><a href="https://github.com/facebookresearch/AssoMem">Code</a></td>
+<td><a href="batch-methods.html#2025-10-assomem-scalable-memory-qa-with-multi-signal-associative-retrieval">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10010718">Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization</a></td>
+<td><a href="https://github.com/Connoriginal/MEMENTO">Code</a></td>
+<td><a href="batch-methods.html#2025-05-embodied-agents-meet-personalization-investigating-challenges-and-solutions-through-the-lens-of-memory-utilization">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008269">Evoking User Memory: Personalizing LLM via Recollection-Familiarity Adaptive Retrieval</a></td>
+<td><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_RF-Mem">Code</a></td>
+<td><a href="batch-methods.html#2026-03-evoking-user-memory-personalizing-llm-via-recollection-familiarity-adaptive-retrieval">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008001">From Single to Multi-Granularity: Toward Long-Term Memory Association and Selection of Conversational Agents</a></td>
+<td><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_MemGAS">Code</a></td>
+<td><a href="batch-methods.html#2025-05-from-single-to-multi-granularity-toward-long-term-memory-association-and-selection-of-conversational-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10011811">Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents</a></td>
+<td><a href="https://github.com/syr-cn/ReMemR1">Code</a></td>
+<td><a href="batch-methods.html#2025-09-look-back-to-reason-forward-revisitable-memory-for-long-context-llm-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10006811">Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents</a></td>
+<td><a href="https://github.com/Elvin-Yiming-Du/Memory-T1">Code</a></td>
+<td><a href="batch-methods.html#2025-12-memory-t1-reinforcement-learning-for-temporal-reasoning-in-multi-session-agents">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10009685">Seeing, Listening, Remembering, and Reasoning: A Multimodal Agent with Long-Term Memory</a></td>
+<td><a href="https://github.com/ByteDance-Seed/m3-agent">Code</a></td>
+<td><a href="batch-methods.html#2025-08-seeing-listening-remembering-and-reasoning-a-multimodal-agent-with-long-term-memory">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008993">Transductive Visual Programming: Evolving Tool Libraries from Experience for Spatial Reasoning</a></td>
+<td><a href="https://github.com/transductive-visualprogram/tvp">Code</a></td>
+<td><a href="batch-methods.html#2025-12-transductive-visual-programming-evolving-tool-libraries-from-experience-for-spatial-reasoning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10009899">Experience-based Knowledge Correction for Robust Planning in Minecraft</a></td>
+<td><a href="https://github.com/ml-postech/XENON">Code</a></td>
+<td><a href="batch-methods.html#2025-05-experience-based-knowledge-correction-for-robust-planning-in-minecraft">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008868">CIMemories: A Compositional Benchmark For Contextual Integrity In LLMs</a></td>
+<td><a href="https://github.com/facebookresearch/CIMemories">Code</a></td>
+<td><a href="batch-methods.html#2025-11-cimemories-a-compositional-benchmark-for-contextual-integrity-in-llms">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10011504">MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation</a></td>
+<td><a href="https://github.com/shihao1895/MemoryVLA">Code</a></td>
+<td><a href="batch-methods.html#2025-08-memoryvla-perceptual-cognitive-memory-in-vision-language-action-models-for-robotic-manipulation">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10011810">Scaling up Memory for Robotic Control via Experience Retrieval</a></td>
+<td><a href="https://github.com/memer-policy/memer">Code</a></td>
+<td><a href="batch-methods.html#2025-10-scaling-up-memory-for-robotic-control-via-experience-retrieval">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10008792">GraphPlanner: Graph Memory-Augmented Agentic Routing for Multi-Agent LLMs</a></td>
+<td><a href="https://github.com/ulab-uiuc/GraphPlanner">Code</a></td>
+<td><a href="batch-methods.html#2026-04-graphplanner-graph-memory-augmented-agentic-routing-for-multi-agent-llms">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/virtual/2026/poster/10006943">SkillFactory: Self-Distillation for Learning Cognitive Behaviors</a></td>
+<td><a href="https://github.com/Zayne-sprague/SkillFactory">Code</a></td>
+<td><a href="batch-methods.html#2025-12-skillfactory-self-distillation-for-learning-cognitive-behaviors">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.02425">WorldMM: Dynamic Multimodal Memory Agent for Long Video Reasoning</a></td>
+<td><a href="https://github.com/wgcyeo/WorldMM">Code</a></td>
+<td><a href="batch-methods.html#2025-12-worldmm-dynamic-multimodal-memory-agent-for-long-video-reasoning">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.24893">Interactive Episodic Memory with User Feedback</a></td>
+<td><a href="https://github.com/nsubedi11/CVPR26_ReFocus">Code</a></td>
+<td><a href="batch-methods.html#2026-04-interactive-episodic-memory-with-user-feedback">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.03315">Memora: A Harmonic Memory Representation Balancing Abstraction and Specificity</a></td>
+<td><a href="https://github.com/microsoft/Memora">Code</a></td>
+<td><a href="batch-methods.html#2026-02-memora-a-harmonic-memory-representation-balancing-abstraction-and-specificity">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.22548">JanusVLN: Decoupling Semantics and Spatiality with Dual Implicit Memory for Vision-Language Navigation</a></td>
+<td><a href="https://github.com/MIV-XJTU/JanusVLN">Code</a></td>
+<td><a href="batch-methods.html#2025-09-janusvln-decoupling-semantics-and-spatiality-with-dual-implicit-memory-for-vision-language-navigation">详解</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.05684">AdaMEM: Test-Time Adaptive Memory for Language Agents</a></td>
+<td><a href="https://github.com/yunx-z/AdaMEM">Code</a></td>
+<td><a href="batch-methods.html#2026-06-adamem-test-time-adaptive-memory-for-language-agents">详解</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="固定版本技术入口">固定版本技术入口</h2>
+<h3 id="hust-ai-hyzmemoryagentbench">HUST-AI-HYZ/MemoryAgentBench</h3>
+<p><a href="https://github.com/HUST-AI-HYZ/MemoryAgentBench">Code</a></p>
+<h3 id="zjunlpmemp">zjunlp/MemP</h3>
+<p><a href="https://github.com/zjunlp/MemP">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/zjunlp/MemP/3066a1b280a39c7433ae37d9a745861903a5d3c4/ProcedureMem/memory_adjust.py">ProcedureMem/memory_adjust.py</a></li>
+<li><a href="https://raw.githubusercontent.com/zjunlp/MemP/3066a1b280a39c7433ae37d9a745861903a5d3c4/ProcedureMem/Alfworld/prompts.py">ProcedureMem/Alfworld/prompts.py</a></li>
+<li><a href="https://raw.githubusercontent.com/zjunlp/MemP/3066a1b280a39c7433ae37d9a745861903a5d3c4/ProcedureMem/alfworld_run.py">ProcedureMem/alfworld_run.py</a></li>
+</ul>
+<h3 id="agentscope-aireme">agentscope-ai/ReMe</h3>
+<p><a href="https://github.com/agentscope-ai/ReMe">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/agentscope-ai/ReMe/24e4b1f36b2f932d579a819d97a9334714ea466a/reme/reme.py">reme/reme.py</a></li>
+<li><a href="https://raw.githubusercontent.com/agentscope-ai/ReMe/24e4b1f36b2f932d579a819d97a9334714ea466a/reme/__init__.py">reme/<strong>init</strong>.py</a></li>
+<li><a href="https://raw.githubusercontent.com/agentscope-ai/ReMe/24e4b1f36b2f932d579a819d97a9334714ea466a/reme/_version.py">reme/_version.py</a></li>
+</ul>
+<h3 id="yuplin2333agent_memory_manage">yuplin2333/agent_memory_manage</h3>
+<p><a href="https://github.com/yuplin2333/agent_memory_manage">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/yuplin2333/agent_memory_manage/4dc29e366965de25bb61b42ee4d0188f0f453c28/main_strict.py">main_strict.py</a></li>
+<li><a href="https://raw.githubusercontent.com/yuplin2333/agent_memory_manage/4dc29e366965de25bb61b42ee4d0188f0f453c28/main_strict_noisymemory.py">main_strict_noisymemory.py</a></li>
+<li><a href="https://raw.githubusercontent.com/yuplin2333/agent_memory_manage/4dc29e366965de25bb61b42ee4d0188f0f453c28/agentdriver_patch/evaluation/evaluation.py">agentdriver_patch/evaluation/evaluation.py</a></li>
+</ul>
+<h3 id="whyyyyy123memguard">whyyyyy123/MemGuard</h3>
+<p><a href="https://github.com/whyyyyy123/MemGuard">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/whyyyyy123/MemGuard/589b818aecc108c3cf665de68f66e21e9d71fa96/src/memguard/memory/admission.py">src/memguard/memory/admission.py</a></li>
+<li><a href="https://raw.githubusercontent.com/whyyyyy123/MemGuard/589b818aecc108c3cf665de68f66e21e9d71fa96/src/memguard/verifier/scoring.py">src/memguard/verifier/scoring.py</a></li>
+<li><a href="https://raw.githubusercontent.com/whyyyyy123/MemGuard/589b818aecc108c3cf665de68f66e21e9d71fa96/src/memguard/memory/__init__.py">src/memguard/memory/<strong>init</strong>.py</a></li>
+</ul>
+<h3 id="dmis-labclag">dmis-lab/CLAG</h3>
+<p><a href="https://github.com/dmis-lab/CLAG">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/dmis-lab/CLAG/58289de4c796154964d8b04b56f8dbee11dc0388/CLAG_memory.py">CLAG_memory.py</a></li>
+<li><a href="https://raw.githubusercontent.com/dmis-lab/CLAG/58289de4c796154964d8b04b56f8dbee11dc0388/load_dataset.py">load_dataset.py</a></li>
+<li><a href="https://raw.githubusercontent.com/dmis-lab/CLAG/58289de4c796154964d8b04b56f8dbee11dc0388/prepare_bioasq.py">prepare_bioasq.py</a></li>
+</ul>
+<h3 id="sherlockwzama">Sherlockwz/AMA</h3>
+<p><a href="https://github.com/Sherlockwz/AMA">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/Sherlockwz/AMA/a770f9aaef527ae589bf13015260cd24eda2d58c/python/AdaptiveMemory/Core/AMA.py">python/AdaptiveMemory/Core/AMA.py</a></li>
+<li><a href="https://raw.githubusercontent.com/Sherlockwz/AMA/a770f9aaef527ae589bf13015260cd24eda2d58c/python/AdaptiveMemory/Core/__init__.py">python/AdaptiveMemory/Core/<strong>init</strong>.py</a></li>
+<li><a href="https://raw.githubusercontent.com/Sherlockwz/AMA/a770f9aaef527ae589bf13015260cd24eda2d58c/python/AdaptiveMemory/Core/eval.py">python/AdaptiveMemory/Core/eval.py</a></li>
+</ul>
+<h3 id="memtensortext2mem">MemTensor/text2mem</h3>
+<p><a href="https://github.com/MemTensor/text2mem">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/MemTensor/text2mem/f934c4b9763297bdce049365b13d09ea6fb8fd33/text2mem/core/engine.py">text2mem/core/engine.py</a></li>
+<li><a href="https://raw.githubusercontent.com/MemTensor/text2mem/f934c4b9763297bdce049365b13d09ea6fb8fd33/bench/core/__init__.py">bench/core/<strong>init</strong>.py</a></li>
+<li><a href="https://raw.githubusercontent.com/MemTensor/text2mem/f934c4b9763297bdce049365b13d09ea6fb8fd33/bench/core/benchmark_manager.py">bench/core/benchmark_manager.py</a></li>
+</ul>
+<h3 id="innovation64bmam">innovation64/BMAM</h3>
+<p><a href="https://github.com/innovation64/BMAM">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/innovation64/BMAM/8ac9fa1718f817744ac87d85dbfd8b7bc9db52db/src/agents/brain_regions/hippocampus_agent/retrieval.py">src/agents/brain_regions/hippocampus_agent/retrieval.py</a></li>
+<li><a href="https://raw.githubusercontent.com/innovation64/BMAM/8ac9fa1718f817744ac87d85dbfd8b7bc9db52db/evaluation/llm_judge_locomo.py">evaluation/llm_judge_locomo.py</a></li>
+<li><a href="https://raw.githubusercontent.com/innovation64/BMAM/8ac9fa1718f817744ac87d85dbfd8b7bc9db52db/evaluation/scripts/longmemeval/eval_longmemeval.py">evaluation/scripts/longmemeval/eval_longmemeval.py</a></li>
+</ul>
+<h3 id="qhjqhj00memobrain">qhjqhj00/MemoBrain</h3>
+<p><a href="https://github.com/qhjqhj00/MemoBrain">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/qhjqhj00/MemoBrain/82f16e17c28313a57bf95d83340142b96507f3d1/src/memobrain.py">src/memobrain.py</a></li>
+<li><a href="https://raw.githubusercontent.com/qhjqhj00/MemoBrain/82f16e17c28313a57bf95d83340142b96507f3d1/setup.py">setup.py</a></li>
+<li><a href="https://raw.githubusercontent.com/qhjqhj00/MemoBrain/82f16e17c28313a57bf95d83340142b96507f3d1/src/problem_tree.py">src/problem_tree.py</a></li>
+</ul>
+<h3 id="google-researchreasoning-bank">google-research/reasoning-bank</h3>
+<p><a href="https://github.com/google-research/reasoning-bank">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/google-research/reasoning-bank/ed80611788292ea739f1effd31f16c53823b8a0d/WebArena/memory_management.py">WebArena/memory_management.py</a></li>
+<li><a href="https://raw.githubusercontent.com/google-research/reasoning-bank/ed80611788292ea739f1effd31f16c53823b8a0d/third_party/src/minisweagent/memory/memory_management.py">third_party/src/minisweagent/memory/memory_management.py</a></li>
+<li><a href="https://raw.githubusercontent.com/google-research/reasoning-bank/ed80611788292ea739f1effd31f16c53823b8a0d/SWE-Bench/compute_stats.py">SWE-Bench/compute_stats.py</a></li>
+</ul>
+<h3 id="mohammadtavakoli78beam">mohammadtavakoli78/BEAM</h3>
+<p><a href="https://github.com/mohammadtavakoli78/BEAM">Code</a></p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/mohammadtavakoli78/BEAM/b2da22eac88bb0874c64665f13457eb99835774a/src/answer_probing_questions/light.py">src/answer_probing_questions/light.py</a></li>
+<li><a href="https://raw.githubusercontent.com/mohammadtavakoli78/BEAM/b2da22eac88bb0874c64665f13457eb99835774a/src/answer_probing_questions/answer_generation.py">src/answer_probing_questions/answer_generation.py</a></li>
+<li><a href="https://raw.githubusercontent.com/mohammadtavakoli78/BEAM/b2da22eac88bb0874c64665f13457eb99835774a/src/answer_probing_questions/long_term_memory_methods.py">src/answer_probing_questions/long_term_memory_methods.py</a></li>
+</ul>
+<h3 id="agentic-context-engineering-evolving-contexts-for-self-improving-language-models">Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</h3>
+<p><a href="https://github.com/ace-agent/ace">Code</a></p>
+<p>Generator执行任务，Reflector提炼经验，Curator将局部增量合并到结构化playbook；通过条目级更新与去重维护可累积的上下文策略。</p>
+<ul>
+<li><a href="https://github.com/ace-agent/ace/blob/82709de050e1db6e6ef2f07bcb0393560b94992a/ace/core/curator.py">ace/core/curator.py</a> — curate</li>
+</ul>
+<h3 id="assomem-scalable-memory-qa-with-multi-signal-associative-retrieval">AssoMem: Scalable Memory QA with Multi-Signal Associative Retrieval</h3>
+<p><a href="https://github.com/facebookresearch/AssoMem">Code</a></p>
+<p>将对话话语关联到自动抽取的clue节点，形成联想记忆图，再融合相关性、重要性与时间对齐信号，以互信息驱动权重适应查询。</p>
+<ul>
+<li><a href="https://github.com/facebookresearch/AssoMem/blob/e3d38f2d9dd4b26917e22d9773b535de0652573f/graph/associative_graph.py">graph/associative_graph.py</a> — build</li>
+<li><a href="https://github.com/facebookresearch/AssoMem/blob/e3d38f2d9dd4b26917e22d9773b535de0652573f/scoring/fusion.py">scoring/fusion.py</a> — fit, get_weights</li>
+</ul>
+<h3 id="embodied-agents-meet-personalization-investigating-challenges-and-solutions-through-the-lens-of-memory-utilization">Embodied Agents Meet Personalization: Investigating Challenges and Solutions Through the Lens of Memory Utilization</h3>
+<p><a href="https://github.com/Connoriginal/MEMENTO">Code</a></p>
+<p>用相同环境目标的获取与使用两阶段任务，检验物体个人语义和用户习惯的记忆利用；分层用户画像图将个人知识独立组织后提供给规划器。</p>
+<ul>
+<li><a href="https://github.com/Connoriginal/MEMENTO/blob/85cdc513961b3792f6430c8ad90d671cd5caf09a/src/user_profile_memory/graph_schema.py">src/user_profile_memory/graph_schema.py</a> — add_node, add_edge</li>
+<li><a href="https://github.com/Connoriginal/MEMENTO/blob/85cdc513961b3792f6430c8ad90d671cd5caf09a/src/planner/user_profile_rag.py">src/planner/user_profile_rag.py</a> — retrieve_top_k_given_query</li>
+</ul>
+<h3 id="evoking-user-memory-personalizing-llm-via-recollection-familiarity-adaptive-retrieval">Evoking User Memory: Personalizing LLM via Recollection-Familiarity Adaptive Retrieval</h3>
+<p><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_RF-Mem">Code</a></p>
+<p>以候选相似分数均值和熵估计熟悉度，高熟悉度直接检索，低熟悉度进入聚类和alpha-mix查询向量扩展的Recollection分支。</p>
+<ul>
+<li><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_RF-Mem/blob/d6a2cb3416e8320bcb1439921d319729aeccec8e/RF_mem/LongMemEval/src/retrieval/RF_mem.py">RF_mem/LongMemEval/src/retrieval/RF_mem.py</a> — _entropy_from_scores, decide_strategy_with_probe, retrieve_pyramid_v2</li>
+</ul>
+<h3 id="from-single-to-multi-granularity-toward-long-term-memory-association-and-selection-of-conversational-agents">From Single to Multi-Granularity: Toward Long-Term Memory Association and Selection of Conversational Agents</h3>
+<p><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_MemGAS">Code</a></p>
+<p>MemGAS将会话、轮次、摘要与关键词等粒度关联成记忆，通过高斯混合模型连接新旧内容，以熵路由选择粒度并用LLM过滤检索结果。</p>
+<ul>
+<li><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_MemGAS/blob/c2d4e9fdc331074802a711baf4371197f9194399/src/construct/construct_asso.py">src/construct/construct_asso.py</a> — gmm_edge, get_edges</li>
+<li><a href="https://github.com/Applied-Machine-Learning-Lab/ICLR2026_MemGAS/blob/c2d4e9fdc331074802a711baf4371197f9194399/src/retrieval/run_retrieval.py">src/retrieval/run_retrieval.py</a> — multi_granularity_routing</li>
+</ul>
+<h3 id="look-back-to-reason-forward-revisitable-memory-for-long-context-llm-agents">Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents</h3>
+<p><a href="https://github.com/syr-cn/ReMemR1">Code</a></p>
+<p>ReMemR1将历史记忆的callback纳入当前写入过程，以非线性回访恢复早期证据，并联合最终答案奖励与稠密步骤信号训练记忆使用策略。</p>
+<ul>
+<li><a href="https://github.com/syr-cn/ReMemR1/blob/cc514c092ca968a50c52cdcc2e2ba96362fce25a/recurrent/impls/memory_revisit.py">recurrent/impls/memory_revisit.py</a> — update, look_up_memory</li>
+</ul>
+<h3 id="memory-t1-reinforcement-learning-for-temporal-reasoning-in-multi-session-agents">Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents</h3>
+<p><a href="https://github.com/Elvin-Yiming-Du/Memory-T1">Code</a></p>
+<p>先预测查询时间范围并按时间与相关性缩小候选，再训练RL策略选择证据会话，用答案、证据grounding和时间一致性共同提供反馈。</p>
+<ul>
+<li><a href="https://github.com/Elvin-Yiming-Du/Memory-T1/blob/2511c26108f8cc9ea91a641e244ab9dae9c03544/reward_functions/time_reasoning_acc_tc_format_acc_06_02_02_v7.py">reward_functions/time_reasoning_acc_tc_format_acc_06_02_02_v7.py</a> — calculate_session_time_reward, reward_fn</li>
+</ul>
+<h3 id="seeing-listening-remembering-and-reasoning-a-multimodal-agent-with-long-term-memory">Seeing, Listening, Remembering, and Reasoning: A Multimodal Agent with Long-Term Memory</h3>
+<p><a href="https://github.com/bytedance-seed/m3-agent">Code</a></p>
+<p>M3-Agent从视听流构建实体中心的情景和语义记忆，以多轮Search/Answer控制检索人物或事件；记忆生成与控制分别使用训练后的策略模型。</p>
+<ul>
+<li><a href="https://github.com/bytedance-seed/m3-agent/blob/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c/mmagent/retrieve.py">mmagent/retrieve.py</a> — back_translate, retrieve_from_videograph, search</li>
+<li><a href="https://github.com/bytedance-seed/m3-agent/blob/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c/m3_agent/control.py">m3_agent/control.py</a> — eval_answer</li>
+</ul><span id="作者实现与技术入口" hidden></span></main></body></html>

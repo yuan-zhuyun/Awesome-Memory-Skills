@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验证对象与实验设计</title><style>body{margin:0;background:#fff;color:#1f2328;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1100px;box-sizing:border-box;margin:32px auto;padding:24px 40px;border:1px solid #d1d9e0;border-radius:6px}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:1.5em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{padding:6px 13px;border:1px solid #d1d9e0}tr:nth-child(2n){background:#f6f8fa}code,pre{background:#f6f8fa}pre{padding:16px;overflow:auto}img{max-width:100%}li+li{margin-top:.35em}a[id],h2,h3{scroll-margin-top:24px}@media(max-width:700px){main{margin:0;padding:16px;border:0}}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="../README.html">返回论文目录</a></p>
+<h1 id="验证对象与实验设计">验证对象与实验设计</h1>
+<p>同样使用“配对”“验证”或“反事实”，不同论文控制的对象仍可能不同。先确定比较单元和可用反馈，再解释效用、可靠性或迁移结论。</p>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>对照对象与单元</th>
+<th>能支持的判断</th>
+<th>需要保留的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.491/">D2Skill</a></td>
+<td>同策略、同任务rollout组分为有技能／无技能</td>
+<td>任务组层面的后见技能效用</td>
+<td>两组轨迹可能进入不同状态，非逐步同状态干预</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.775/">ProactAgent</a></td>
+<td>从同一交互前缀分支，有检索／无检索续跑</td>
+<td>该前缀下检索干预的过程奖励</td>
+<td>干预分支采样和策略训练成本另计</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2339/">MemMA</a></td>
+<td>当前会话生成探针QA，检测临时记忆</td>
+<td>信息覆盖与可检索性的局部修复</td>
+<td>探针参考答案是额外监督，不是行动效用验证</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.41270">WMem</a></td>
+<td>相邻记忆的信息状态预测，配合原对话损伤检查</td>
+<td>更新是否可预测、是否有可见语义损伤</td>
+<td>伪标签／评判器有限；可预测不等于改动正当</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.40860">GistPilot</a></td>
+<td>同问题的强制直接／多种检索路径与自由路径</td>
+<td>不同访问策略的相对回答效用</td>
+<td>训练额外采样，路径答题器训练状态不同</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.01942">KuaFu-Credit</a></td>
+<td>固定当前评判输入，重评上轮记忆并做质量／惩罚差分</td>
+<td>继承分数及评判输入变化的部分影响</td>
+<td>无真实环境备选动作干预；独立下游指标另测</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.01503">DC-Bench</a></td>
+<td>固定任务／当前观察，改变早期历史信息</td>
+<td>信息是否决定正确下一动作，记忆是否支持恢复／选择</td>
+<td>合成固定历史；L1与L2分数不可直接相减归因</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.40028">顺序技能准入</a></td>
+<td>提交后生成隐藏变体，同期有／无技能配对</td>
+<td>指定考试、模型和预算下的增益证据</td>
+<td>条件均值前提、多重比较、重复提交和统计功效</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.01715">技能采用审计</a></td>
+<td>挂载包＋提示与无资源条件；任务×模型的多数投票单元</td>
+<td>资源可用性到通过率的实际转化</td>
+<td>提示效应、发现率、阅读暴露和内容效应要区分</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.41263">TutorialGUI</a></td>
+<td>具体参数与应用状态下回放，核准后置条件</td>
+<td>观察实例可执行及换参标签保持</td>
+<td>标签一致性不是独立正确率，准入不保证任意组合</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.02290">GigaEvo-Robotics</a></td>
+<td>同任务配置的父子控制程序rollout</td>
+<td>程序改动在该配置下的改善／退化</td>
+<td>开发选择与独立测试分开，不是逐技能因果信用</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.39847">自演化回路诊断</a></td>
+<td>实际父子版本逐题结果，以及无编辑重复评估</td>
+<td>修复、退化和评价噪声如何混入净收益</td>
+<td>归因探针覆盖有限，问题留出不一定留出历史</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.39662">LifecycleSkillBench</a></td>
+<td>更新后受影响／受保护状态，连续维护流</td>
+<td>改动能否修复目标并抑制错误传播</td>
+<td>状态位置相关；完整控制器效果不等于单组件效果</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+<td>同一冻结claim集，改变确定性仲裁规则</td>
+<td>覆盖率、错误覆盖及选择准确率的取舍</td>
+<td>严格准确率和并发正确性不能由选择准确率替代</td>
+</tr>
+</tbody>
+</table>
+<p>| <a href="https://arxiv.org/abs/2602.11243v4">StructMemEval</a> | 相同场景与基座，有/无人工结构提示 | 结构识别与维护瓶颈的诊断 | 提示改变输入条件，不是架构组件的独立贡献 |
+| <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/2d9a0718883f4a2eecee3c69c7213b05-Abstract-Conference.html">EvoSkill终稿</a> | 训练失败提出技能、验证选优、独立测试；固定技能跨任务/执行器 | 指定任务切分与兼容条件下的演化和迁移效果 | 多数单次运行；作者固定而源执行器变化，部分迁移会降分 |</p>
+<p>| <a href="https://arxiv.org/abs/2604.01687v3">CoEvoSkills</a> | 替代测试诊断＋隐藏oracle触发升级；同任务新环境回放 | 隔离反馈内容下的迭代修复与固定技能跨模型复用 | oracle仍参与选优，回放不能充当任务留出；背景知识与预算另计 |
+| <a href="https://arxiv.org/abs/2603.00718v2">SkillCraft</a> | 固定生成好的技能，跨难度/模型只允许调用 | 给定工具和小样本任务上的静态复用 | 双成功子集成本有选择条件，执行率和任务正确分开 |
+| <a href="https://arxiv.org/abs/2603.17621v2">Complementary RL</a> | 有/无经验rollout分组训练；测试时再分有/无经验 | 外部指导与训练后参数内化的条件差异 | 经验奖励是使用后成功相关，非逐条配对因果贡献 |</p>
+<p>| <a href="https://arxiv.org/abs/2607.26637v1">文件系统记忆</a> | 原文不改只移动目录、保留内容重组、在线整理；角色强度分离 | 组织形状、读取工具、内容整理和消费者能力的条件作用 | 改写仍可能丢事实，变体不全是单因素；小样本固定顺序 |
+| <a href="https://arxiv.org/abs/2608.12888v2">ReFind</a> | 匹配多轮控制器，移除聊天控制、一次搜索、更换检索后端 | 在线控制与聊天接口在固定配置下的互补贡献 | 部分对照三运行而完整五运行，差值为描述性非逐次配对 |
+| <a href="https://arxiv.org/abs/2608.03509v2">SkillJack</a> | 固定25任务，比较技能保留与删除源经验后触发 | 派生技能是否持续被路由到风险代理 | 条件保持率与实际安全事件不同，防护误报未测 |</p>
+<p>这些协议提供互补证据。技能上线前的有／无对照、使用时的情境有效性、更新后的能力保留，以及删除后的残余推断，需要分别检验。具体数据、数值和版本见<a href="../evidence-notes.html">全文证据对照</a>与<a href="../data/papers.csv">条目表</a>。</p>
+<h2 id="条目信用与决策信用的补充对照">条目信用与决策信用的补充对照</h2>
+<table>
+<thead>
+<tr>
+<th>研究</th>
+<th>实际改变或观察的对象</th>
+<th>支撑的结论</th>
+<th>尚不能替代的检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.29605v1">Hindsight Memory-PRM</a></td>
+<td>固定读者下删除最终条目并重新检索、回答</td>
+<td>该条目对当前探针的必要性或误导性</td>
+<td>历史操作的完整续跑；版本链信用不是逐动作因果分解</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.27334v1">JitMem</a></td>
+<td>同任务候选临时指导，冻结执行器产生奖励</td>
+<td>整理策略如何改善即时任务表现</td>
+<td>长期写入选择及存储淘汰的完整信用</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.32521v1">异构provider MemAgent</a></td>
+<td>强制provider探索、judge归因和后续命中/成功</td>
+<td>提供按阶段筛选的路由监督</td>
+<td>每条经验的配对因果贡献；含复用题的总体不作严格留出</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.11060v1">环境探测整理</a></td>
+<td>固定任务侧接口，新增整理器只读工具及相应指令</td>
+<td>探测证据在该完整整理配置中的条件作用</td>
+<td>零额外总预算比较；跨模型固定技能迁移</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.10263v1">RD-Forget</a></td>
+<td>查询条件提取、替代状态和选择器</td>
+<td>保留来源时如何约束当前使用</td>
+<td>永久删除、链闭包、最优装包及单组件独立效果</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.25776v1">EVOMAL</a></td>
+<td>固定库复制、滚动替换、来源种子移除</td>
+<td>指定编写回路中的派生传播及其条件</td>
+<td>任意生产harness风险概率与无条件安全保证</td>
+</tr>
+</tbody>
+</table>
+<h2 id="历史受众与局部回放">历史、受众与局部回放</h2>
+<table>
+<thead>
+<tr>
+<th>研究</th>
+<th>验证设计</th>
+<th>能回答的问题</th>
+<th>仍需另测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.34545v1">MemDream</a></td>
+<td>修改前后重答源内生成探针；软降权与硬剪枝对照</td>
+<td>存储证据是否更可检索、维护何时损失信息</td>
+<td>新合成内容的事实可靠性与未见真实需求</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.02002v1">Mem++</a></td>
+<td>检索分支消融并核实际上下文；默认关闭整理</td>
+<td>被回答器消费的分支是否有作用</td>
+<td>被截断分支的效用；题集/预算匹配后的系统比较</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.10439v1">MixUA</a></td>
+<td>去范围、冻结库mask、随机首遇及植入事实</td>
+<td>各受众范围在当前群体中的经验共享/偏好作用</td>
+<td>团队子群、真实敏感信息、删除及恶意贡献者</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.18856v2">SIM</a></td>
+<td>同一源harness分出有/无完整SIM的配对续做</td>
+<td>完整继承＋更新流程的继续优化收益</td>
+<td>每个记忆字段的独立作用与费用匹配</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.36142v1">HBT</a></td>
+<td>行为删除标签；同一决策前状态两种继续执行</td>
+<td>条件是否区分正/负转移状态</td>
+<td>条件完备性、所有状态安全与固定技能跨执行器迁移</td>
+</tr>
+</tbody>
+</table>
+<h2 id="局部检索干预注意力屏蔽与治理准入">局部检索干预、注意力屏蔽与治理准入</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>干预或检查</th>
+<th>能支撑的范围</th>
+<th>尚不能替代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.775/">ProactAgent</a></td>
+<td>相同前缀只抑制当前检索，再比较续跑</td>
+<td>当前动作在可重放环境中的局部样本收益</td>
+<td>所有经验条目的因果信用、不可逆环境中的配对效果</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1141/">BASM</a></td>
+<td>固定提示，屏蔽决策token到指定span的注意力</td>
+<td>边界信息访问对局部logit的作用</td>
+<td>任意模型端到端正确和无安全代价</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1637/">MSCE</a></td>
+<td>多episode支持、启发式gain、稳定性、schema/白名单/覆盖</td>
+<td>证据可追溯及候选技能的保守过滤</td>
+<td>完整行为回放、逐技能反事实和形式安全证书</td>
+</tr>
+</tbody>
+</table>
+<h2 id="经验效用与迁移的最小对照单位">经验效用与迁移的最小对照单位</h2>
+<p><a href="https://arxiv.org/abs/2601.03192v2">MemRL</a>把同轮终局回报赋给被注入的经验；<a href="https://arxiv.org/abs/2602.08234v2">SkillRL</a>从失败提炼替代教训。这两类信号可用于学习，但都没有自动得到逐条技能的有/无干预效应。解释配对结果时，应记录同任务、同状态前缀、相同随机性和总执行预算分别控制到哪一层。</p>
+<p>迁移至少分别记录记忆构造题集、选择/调参验证集与新题测试集，再区分是否更换执行模型、是否允许目标域继续学习。<a href="https://arxiv.org/abs/2602.02474v3">MemSkill</a>的跨执行基座、LME子样本配置与<a href="https://arxiv.org/abs/2601.03192v2">MemRL</a>的HLE已知工作负载跨模型复用不能合并成一种“零样本跨模型泛化”。比较低成本适应时，另列教师提炼、控制器训练、API token和环境交互，防止只按可训练参数数目判断费用。</p>
+<h2 id="逐技能信用需要区分三种证据">逐技能信用需要区分三种证据</h2>
+<p><a href="https://aclanthology.org/2026.emnlp-main.491/">D2Skill</a>提供同任务组间回报差，<a href="https://aclanthology.org/2026.emnlp-main.2100/">TAME</a>提供LLM后验贡献判断及人工一致性，<a href="https://arxiv.org/abs/2610.09832v2">SkillForge附录H</a>另外控制K=6并比较leave-one-out信用。这三者的控制对象不同。报告应分别给归因排序一致性、阈值决策一致性、改变决策后的任务表现和是否重新完整训练；不得把一种一致率当作所有条件下的因果效应。</p>
+<p>治理评估还需单列记忆世界、会话、问题和案例层级。<a href="https://aclanthology.org/2026.findings-emnlp.507/">TimlMemBench</a>中多个案例共享世界，按案例重采样与按世界聚类对应不同不确定性；采样重复与独立策略训练重复也不同。阈值或排名的细小差异，应在与设计匹配的单位上解释。</p>
+<h2 id="同状态配对的时间范围与证据权限">同状态配对的时间范围与证据权限</h2>
+<p><a href="https://arxiv.org/abs/2605.21768v1">Memory-R2</a>从同一会话前记忆重采样当前会话，局部奖励在会话结束计算；全局分支从完整轨迹终局计算。两类奖励可共同训练，仍应注明它们的预测时域，并区分会话级操作轨迹比较与某条记忆的删除效应。训练使用QA答案及证据位置，部署时只拥有可观察反馈的方案不能直接沿用其监督预算。</p>
+<p><a href="https://arxiv.org/abs/2605.02199v1">MEMAUDIT</a>提供写入层有限参照，<a href="https://aclanthology.org/2026.acl-long.370/">Mem2ActBench</a>提供动作参数层诊断。前者的包最优、后者的Oracle工具/用户都应标明信息权限。组合评价应逐层统计丢失、误检索、检索后未使用与参数/执行错误，而不把代理评分或覆盖率单独当因果贡献。</p>
+<h2 id="验证技能时记录函数本身和恢复过程">验证技能时记录函数本身和恢复过程</h2>
+<p><a href="https://aclanthology.org/2026.emnlp-main.1657/">在线预算研究附录F.1</a>给出函数早失败、agent以原语恢复并最终成功仍入库的实例与统计。检验技能有效性时，应分别保留候选调用是否完成、后续恢复是否介入、恢复消耗及整段任务结果；终局成功不能单独确定候选的贡献。</p>
+<p>成本对照同时计提炼/检索/验证、注入内容造成的每步prompt增长、actor行动和调用延迟。逐任务硬token上限、按总量近似匹配及离线摊销是不同协议；需要注明任务流是否存在<a href="https://proceedings.mlr.press/v306/he26am.html">MemoryArena</a>式显式依赖。更新评分还要区分清除旧值与新旧共存部分分，<a href="https://arxiv.org/abs/2605.29341v2">WorldMemArena</a>的Update明确给后一条件0.5，不能直接拿该数作为完整撤回成功率。</p>
+<h2 id="冲突效应与验证可靠度的条件化">冲突效应与验证可靠度的条件化</h2>
+<p><a href="https://arxiv.org/abs/2607.10608v1">Compliance Trap</a>的条件DPC在同一服从/分歧子集上做配对，表明条件分母必须随干预结果一起保存。对筛选出的记忆敏感任务，应另报全任务流和未按结果筛选的诊断集，避免将选后效应当部署风险。</p>
+<p><a href="https://proceedings.mlr.press/v306/mi26b.html">Darwinian Memory</a>的History-First默认成功及三次失败后删除，提示验证深度、误判相关性和退休规则需要分别验证。把同一个judge重复运行三次不足以直接套用独立误差乘积；成功后仍成功也不替代对环境改变后的技能有效性测试。<a href="https://arxiv.org/abs/2601.18510v4">JitRL</a>则进一步提示，估计优势的闭式最优和奖励正确、候选覆盖充分、全环境最优是不同层次的结论。</p>
+<h2 id="迁移集合覆盖与功能对齐分别验证">迁移、集合覆盖与功能对齐分别验证</h2>
+<p><a href="https://arxiv.org/pdf/2603.12056v3#page=12">XSkill附录A.1</a>出现固定知识跨模型后Average@4下降、Pass@4上升且工具调用增多。跨模型评测应同时报告单次成功、固定次数覆盖、调用与token成本，并保留负迁移任务；不应只挑提升的一项指标解释“稳定迁移”。其知识合并/删除由LLM质量判断驱动，还需与独立效用检验区分。</p>
+<p><a href="https://arxiv.org/abs/2603.22455v5">SkillRouter v5</a>的多技能Hit@1提高而FC@10未超强基线，说明检索首位、完整前置技能集合和下游执行是三个目标。Easy/Hard共享查询，应保留同题依赖；正文蒸馏描述与匹配训练的metadata-only是已有控制，新增方法比较时应保留这些参照，另列离线索引开销。</p>
+<p><a href="https://proceedings.mlr.press/v306/shen26ad.html">SASM</a>分别改变提示结构、类别隔离和记忆内容，还检验不同类别粒度及仓库不交固定库。这些控制支持功能对齐的条件作用；原轨迹与抽象内容的差异仍应结合输入长度解释。在线追加、静态样本质量与长期退休不是同一个验证目标，跨任务改变类别也不等于获得通用任务本体。</p>
+<h2 id="内容副驾驶与程序的迁移边界">内容、副驾驶与程序的迁移边界</h2>
+<p><a href="https://aclanthology.org/2026.findings-acl.1535/">MCMA</a>分别迁移层级知识和用于生成目标域记忆的副驾驶；<a href="https://proceedings.mlr.press/v306/zhang26fa.html">MemEvolve</a>迁移演化好的架构但允许内容继续更新；<a href="https://aclanthology.org/2026.emnlp-main.1364/">MemPro</a>固定已演化程序再更换任务推理模型。这三者的可训练部分、目标域经验和允许修改的对象不同。应分别记录架构、内容、抽象控制器、执行模型是否固定，以及目标域是否继续采样/写入，避免将全部结果合称冻结技能零样本迁移。</p>
+<p>系统演化对照还应保留已有的同优化器/轮次提示搜索、模块冻结与随机/贪心搜索，并记录每轮候选数量和实际评估调用。任务推理费用、离线搜索费用、延迟与多次复用的摊销点分别报告。接口兼容验证、候选程序可运行与真实任务效用属于不同验收层次；提高总体分数也需要另查稀少类别的损失和原始内容保留。</p>
+<h2 id="情境证据行动效用和设计搜索的验证层次">情境证据、行动效用和设计搜索的验证层次</h2>
+<p><a href="https://aclanthology.org/2026.findings-acl.584/">STITCH</a>检验当前目标/事件标签能否定位正确事实，<a href="https://aclanthology.org/2026.acl-long.1709/">MAGMA</a>检验多关系遍历及上下文构造，<a href="https://arxiv.org/abs/2602.07755v1">ALMA</a>检验已搜索记忆设计在静态或动态内容协议下的执行表现。情境匹配、图关系和最终行动收益应分别验证，不能只靠检索更准或存在因果边，就认定单条技能具有独立贡献。</p>
+<p>评测同时保留历史—问题依赖、连续/二元Judge口径、三次部署与三次独立搜索的区别。比较长期适应时，明确是固定内容、允许内容写回还是继续修改架构，并把设计搜索、关系构建、检索、提示增长与执行成本分开。已有合成质量抽查、关系/标签消融及沙箱应作为参照，后续研究重点是它们仍不能覆盖的条件。</p>
+<h2 id="压缩保留充分性与门控的证据范围">压缩保留、充分性与门控的证据范围</h2>
+<p><a href="https://proceedings.mlr.press/v306/liu26dx.html">SimpleMem</a>的组件消融检验任务导向压缩，<a href="https://aclanthology.org/2026.acl-long.2125/">EverMemOS</a>的验证器检查当前问答上下文是否充分，两者都不自动提供任意未来查询的信息保留保证或单条经验的反事实贡献。生命周期成本、稀少细节、冲突后的旧内容和派生画像也应独立检查。</p>
+<p><a href="https://github.com/hq0709/synapse/tree/e58e7ffa8dcdf15105b01a2689ff16327182af27">SYNAPSE作者公开重实现</a>展示了另一项必要区分：论文中的置信门控与当前可用实现的默认行为可能不同。比较技能准入或检索拒绝机制时，应固定实际排名读数、阈值和回答提示，分别报告误拒绝、正确拒绝、可回答题收益及检索召回。原文数值、作者重实现自报数值和独立复现实验分列，避免把一个可下载仓库当成全部机制与数字已复核的证明。</p>
+<h2 id="操作策略时间推理与不确定性代理">操作策略、时间推理与不确定性代理</h2>
+<p><a href="https://aclanthology.org/2026.acl-long.981/">AgeMem</a>已有完整记忆动作策略及增强基线，比较时应保留参数训练、外部内容更新和推理时选择的区别。终局优势广播能训练整条轨迹，却没有隔离每次增改删的局部贡献；是否调用维护工具的奖励与维护后是否改善未来任务也需要分别评价。跨域受控迁移结果不能代替长期漂移或跨模型技能迁移的证据。</p>
+<p><a href="https://arxiv.org/abs/2602.13530v3">REMem</a>的单步/迭代配置和拒答结果表明，检索更复杂不保证每个指标都改善；时间事实保留、找到证据、用对证据和合理拒答需要独立检查。逐步top10不代表全流程等预算，问题级重采样也应保留同历史的依赖。QA或时间推理收益不能直接称为执行技能效用。</p>
+<p><a href="https://arxiv.org/abs/2602.02007v4">xMemory</a>同时提供层级重组和检索阶段的对照，但预测熵、生成序列平均NLL、答案内容词覆盖是不同代理。复用时先固定论文版本与实际代码路径、阈值及回退，再比较真实正确率、误拒绝、开销和证据保留；置信度下降不能单独证明上下文充分或经验具有因果贡献。具体论文/代码差异见<a href="../evidence-notes.html">证据对照</a>。</p>
+<h2 id="记忆压缩中的指标奖励与失败边界">记忆压缩中的指标、奖励与失败边界</h2>
+<p><a href="https://arxiv.org/abs/2506.15841v2">MEM1</a>的逐子题求和指标和独立WebShop训练，与<a href="https://arxiv.org/abs/2507.02259v2">MemAgent</a>的sub-EM/摘要召回测量不同目标；前者的常量peak、后者的固定窗口，也都不意味着总计算不随任务长度增长。判断记忆对行动的帮助前，应对齐完整任务成功、子目标完成、真实动作奖励及训练范围。</p>
+<p>MemAgent已有过早丢弃、覆写和首因偏差案例；LightMem已有追加与离线巩固及退化结果。研究失效治理时，可据此检验未来关键证据保留、错误修正和维护后退化，不将失败案例展示或发生维护操作本身当作技能可靠性的证明。LightMem构库均值、完整搜答费用和在线等待时间分别报告；原文表格、当前代码与自报结果存在差异时，先保留对应版本及尚未解决的口径。</p>
+<h2 id="程序组合与功能干预的已有控制">程序组合与功能干预的已有控制</h2>
+<p><a href="https://arxiv.org/abs/2510.00444v2">TokMem</a>提供辅助工具适配、后续冻结、新程序token和长调用链测试；比较时明确哪个阶段更新了哪些参数，避免把少量新增embedding当作从未训练的通用组合。范数竞争与任务路由已有消融，但路由F1、参数F1和真实工具执行仍需分列。</p>
+<p><a href="https://arxiv.org/abs/2509.24704v2">MemGen</a>对潜在簇做整段过滤并观察错误类型，已有功能干预证据。后续验证应进一步控制移除量、触发机会和随机阻断，保留未归类失败及多标签情况；簇级变化不能直接分配到某条可移植技能的因果信用。<a href="https://proceedings.mlr.press/v306/rajesh26a.html">Panini正式版</a>的固定金证据加干扰与分阶段支持文档到达则控制不同对象，均不替代显式冲突、过时记忆和安全撤回测试。</p>
+<h2 id="从记忆相关性走向行动反馈">从记忆相关性走向行动反馈</h2>
+<p><a href="https://aclanthology.org/2026.findings-acl.654/">AEC</a>固定记忆内容比较选择性/全步检索；<a href="https://arxiv.org/abs/2602.23008v2">EMPO²</a>把成败提示引导的轨迹蒸馏到策略，并分开无记忆主测与有记忆OOD试验；<a href="https://proceedings.mlr.press/v306/cai26b.html">MemoPilot</a>用随后一局回报训练记忆更新器，再测试语义事实、可执行反策略、格式和对手变化。三者分别提供调用、策略内化与更新行为的直接控制，应作为记忆到行动研究的已有参照。</p>
+<p>这些控制仍不相互替代：LLM判断关键性不等真实Q值差；单局回报代理不等长期局部因果贡献；更少环境帧不等更低全流程计算。研究失效治理时，还需区分历史最大值与近期可靠度、固定对手与会反转的对手，以及冷启动与有热身的同预算结果。资源复用则同时固定作者实现类型和实际配置，框架集成与原实验harness分列。</p>
+<h2 id="将验证有用拆成可比较的干预">将“验证有用”拆成可比较的干预</h2>
+<p><a href="https://aclanthology.org/2026.emnlp-main.2339/">MemMA</a>用合成探针发现内容缺口，<a href="https://proceedings.mlr.press/v306/ye26j.html">UMEM</a>在相关邻题做有/无候选执行，<a href="https://arxiv.org/abs/2605.20616v1">Auto-Dreamer</a>随机删除替换集的部分条目观察任务效用。这些都是已有控制，分别针对内容可回答性、邻域候选收益与集合使用价值，不能统称未验证或都称逐技能精确信用。</p>
+<p>进一步比较时，固定原始来源、已有库、检索及调用预算，分开检验新增候选与真实UPDATE后的全库；同时统计修复旧失败和新引入失败，保留负效用。跨任务抽象还需报告低频关键事实的丢失、分布变化后的收益及恢复来源成本。发布源码若将负奖截为0、改动索引key或只评分孤立候选，先对齐实现再解释结果。</p>
+<h2 id="原则转移和技能组合先固定测试对象">原则转移和技能组合先固定测试对象</h2>
+<p><a href="https://proceedings.mlr.press/v306/wu26bf.html">EvolveR</a>的teacher/self对照说明跨模型指导收益可能随接收者能力变化；同权重禁检索控制测读取增量，和从未接受经验训练的RL基线回答不同问题。比较技能迁移时保留来源、接收者训练、检索预算及失败反馈，避免以某个规模的优势外推普适对齐。</p>
+<p><a href="https://arxiv.org/abs/2512.01775v2">Countdown</a>提供按结构留出与按长度外推的可用思路。组合评测还需把一次出现、条件正确、任务成功和跨情境适用分开；静态解析的结构比例不能当执行验证通过率。真实代理实验可固定原子技能和调用预算，分别改变结构、情境及前置条件，再检查失败后恢复与新引入错误。</p>
+<h2 id="潜在索引的版本稳定与测试阶段边界">潜在索引的版本稳定与测试阶段边界</h2>
+<p><a href="https://proceedings.mlr.press/v306/feng26i.html">ExpWeaver</a>共享经验编码与生成骨干，但旧向量是在不同参数时刻产生的。比较潜在复用时，需要区分保持旧索引、用新参数重编码、对齐后复用的收益与成本，记录库的版本、容量、淘汰和标签权限；同骨干跨任务转移不足以证明跨模型共享可行。</p>
+<p>现有聚合器/K/gate消融提供融合设计依据；进一步的单经验效用、来源撤回与负面迁移还需受控干预。冻结测试库与允许内容演化是不同协议，目标参数微调与无参数检索也应分列。仅文本token减少的比较，另补构库、逐步检索、显存和墙钟成本后才能判断部署取舍。</p></main></body></html>

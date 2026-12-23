@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>代码、数据与版本说明</title><style>body{margin:0;background:#fff;color:#1f2328;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1100px;box-sizing:border-box;margin:32px auto;padding:24px 40px;border:1px solid #d1d9e0;border-radius:6px}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:1.5em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{padding:6px 13px;border:1px solid #d1d9e0}tr:nth-child(2n){background:#f6f8fa}code,pre{background:#f6f8fa}pre{padding:16px;overflow:auto}img{max-width:100%}li+li{margin-top:.35em}a[id],h2,h3{scroll-margin-top:24px}@media(max-width:700px){main{margin:0;padding:16px;border:0}}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="../README.html">返回论文目录</a></p>
+<h1 id="代码数据与版本说明">代码、数据与版本说明</h1>
+<p>本专题以论文正文、正式论文集和作者发布为来源。论文条目中的 Paper 指向文献来源，Code 指向作者实现；Project、Model、Dataset 分别表示项目、权重和数据入口。各入口按所提供的训练、检索、评测或数据功能归类。</p>
+<h2 id="实现覆盖范围">实现覆盖范围</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>阅读与使用时需确认的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练与评测实现</td>
+<td>训练器、模型版本、数据切分、评测器及环境是否完整对应论文</td>
+</tr>
+<tr>
+<td>模块实现</td>
+<td>写入、检索、巩固、更新等模块的输入输出与调用条件</td>
+</tr>
+<tr>
+<td>框架集成或公开重实现</td>
+<td>宿主框架版本、算法默认值、接口和实验配置</td>
+</tr>
+<tr>
+<td>机制示例</td>
+<td>所演示的操作、假设及任务设置</td>
+</tr>
+<tr>
+<td>项目网站</td>
+<td>论文、方法概览、作者及资源导航</td>
+</tr>
+</tbody>
+</table>
+<p>每篇的具体覆盖范围见<a href="../data/papers.csv">结构化条目</a>与网页展开区。外链权重、大型数据、检索索引和服务依赖需从原始发布方取得，并遵守各自条款。</p>
+<h2 id="需要按版本解释的实现">需要按版本解释的实现</h2>
+<ul>
+<li><a href="https://github.com/hq0709/synapse/tree/e58e7ffa8dcdf15105b01a2689ff16327182af27">SYNAPSE</a>：作者明确标为公开重实现，采用线性能量、默认关闭硬gate、关联阈值0.5；不能直接等同论文原始实验程序。</li>
+<li><a href="https://github.com/HU-xiaobai/xMemory/tree/1a4f9dd8abd7f2da86bfe6afe4293a1ea1c63608">xMemory</a>：公开Llama路径的token平均NLL、负阈值与回退策略，需与正文v4的预测熵、正边际表述分别解释；LoCoMo样本范围也应核对。</li>
+<li><a href="https://github.com/ATH-MaaS/Marco-DeepResearch/tree/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/UMEM">UMEM</a>：训练、reward和记忆管理在独立子目录；非负utility、候选评估、UPDATE换key与正式版存在差异。</li>
+<li><a href="https://github.com/microsoft/agent-lightning/tree/f0a77cfad71e6222a3edb7dfc7a0f611bd231364/contrib/recipes/envs">EMPO²框架集成</a>：作者确认的Agent Lightning移植；低概率mask默认值与粒度不同，外部环境及全部主表评测资源另配。</li>
+<li><a href="https://github.com/Ji-shuo/MRAgent/tree/7441506db984b7c4da32e8dbeb2527f2e351270a">MRAgent</a>：公开评分采用词干token-F1，正式附录为judge-based定义；比较分数前需要对齐评分版本和样本。</li>
+<li><a href="https://github.com/Greysahy/permemsafe/tree/58e73467bb70d773cd3d1133deed8b78b91dedeb">PerMemSafe</a>：公开README列6域，论文采用5域；benchmark直接平均1–5分PHS，论文将其乘20报告。评测会复用已有结果，三次独立运行及聚合需另行对齐；MemoryOS接口默认禁用。</li>
+</ul>
+<p>实现中的奖励、门控和判分定义与对应论文版本一起阅读。更多证据见<a href="../evidence-notes.html">方法证据</a>。</p>
+<h2 id="数据权重与外部环境">数据、权重与外部环境</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/osunlp/AgentCL">AgentCL</a>：有序任务流及明确配对，适用于比较任务顺序与经验迁移；数据仓库不等同MemProbe执行框架。</li>
+<li><a href="https://github.com/geniesinc/Memora">Memora</a>：周、月、季度合成对话、原子评价标准及直接模型/记忆代理入口；服务型后端需另配。</li>
+<li><a href="https://huggingface.co/datasets/roychowdhuryresearch/Panini-Benchmarks">Panini-Benchmarks</a>：抽取网络与Platinum等资源独立发布；共享GSW代码中的playground入口与主包API分别看待。</li>
+<li><a href="https://huggingface.co/liarzone/Memento-8B">视频Memento模型</a>与<a href="https://huggingface.co/datasets/liarzone/Memento-54K">数据</a>：模型、源视频、特征与源码是不同资源；与文本经验学习Memento区分。</li>
+<li><a href="https://buaa-irip-llm.github.io/Mem2Evolve/">Mem²Evolve项目</a>：可执行资产扩展与经验提炼的框架概览及论文入口。</li>
+</ul>
+<p>所有数据集和指标按任务、切分、判分及预算解释，详见<a href="benchmarks.html">数据与指标</a>。原始数据、模型与依赖库的许可分别适用，数据、模型与代码分别保留原始发布方的许可及访问条件。</p>
+<h2 id="日期出处与正文版本">日期、出处与正文版本</h2>
+<p>首次公开月与正式发表月分别记录。首次公开于2025年、正式发表于2026年的论文保留两个时间；仅有正式发表月的条目标注“发表”。主会、工作坊和预印本分别标记。</p>
+<p>经典路线中的<a href="https://openreview.net/pdf?id=WE_vluYUL-X">ReAct</a>为ICLR 2023，<a href="https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html">Reflexion</a>为NeurIPS 2023，<a href="https://ut-austin-rpl.github.io/publications/">Voyager</a>为TMLR 2024年3月，<a href="https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635">ExpeL</a>为AAAI 2024。Voyager另有NeurIPS 2023工作坊版本，Reflexion正式版与当前arXiv的作者名单存在版本差异。</p>
+<p>正式正文与历史预印本不重复计算为多篇论文。所读版本、方法位置与对应评测设置共同记录，详见<a href="../timeline.html">时间线</a>及<a href="../data/papers.json">完整条目</a>。</p></main></body></html>

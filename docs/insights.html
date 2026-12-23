@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Insights</title><style>body{margin:0;background:#fff;color:#1f2328;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1100px;box-sizing:border-box;margin:32px auto;padding:24px 40px;border:1px solid #d1d9e0;border-radius:6px}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:1.5em}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{padding:6px 13px;border:1px solid #d1d9e0}tr:nth-child(2n){background:#f6f8fa}code,pre{background:#f6f8fa}pre{padding:16px;overflow:auto}img{max-width:100%}li+li{margin-top:.35em}a[id],h2,h3{scroll-margin-top:24px}@media(max-width:700px){main{margin:0;padding:16px;border:0}}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="research-insights">Research Insights</h1>
+<h2 id="1-表示与检索把相关经验接到可执行接口">1. 表示与检索：把相关经验接到可执行接口</h2>
+<ul>
+<li><p><strong>匹配效用与记忆粒度。</strong> <a href="https://arxiv.org/abs/2601.03192">MemRL</a>先用语义门控确定候选，再结合相似度与历史Q值选择经验；<a href="https://proceedings.mlr.press/v306/ye26j.html">UMEM</a>把候选放到源题之外的语义邻域，比较加入前后的正确性和效率。两条路线将记忆价值分别落实到持续使用反馈和邻域任务收益，适合研究经验怎样从一次成功沉淀为可复用资产。</p>
+<p>在固定候选库、检索数量和执行器下，交叉改变语义阈值与效用权重，记录任务成功、检索覆盖与经验使用次数。再按源题、近邻题和新任务族分层，可以观察效用分数在哪种任务距离上仍有选择价值；计入更新所需的交互和评判成本后，还能比较在线积累与提前验证的投入。</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.866/">Memp</a>把原轨迹、抽象脚本及两者结合放在同一构建对照中：GPT-4o的ALFWorld Test成功率由42.14升至77.86，同时TravelPlanner的硬约束指标从12.88变为9.76。<a href="https://aclanthology.org/2026.findings-acl.829.pdf">ReMe</a>进一步比较整轨迹与关键点经验，并为经验保存适用情景。两组工作让粒度选择与成功率、约束满足和行动效率形成具体联系。</p>
+<p>在固定训练轨迹、检索数量与上下文预算下，分别保留实例细节、步骤顺序与适用条件，再按约束类型和任务距离观察收益，可以选择更适合目标任务的表示。将同一产物交给不同执行器，联合记录首次成功、约束满足和步骤数，还能分析哪些细节帮助小模型理解技能。</p>
+</li>
+<li><p><strong>情境证据与行动结构。</strong> <a href="https://arxiv.org/abs/2603.12056">XSkill</a>分别维护行动经验与任务技能，并在推理时结合当前图像适配；<a href="https://arxiv.org/abs/2604.04804">SkillX</a>构建规划、功能和原子三级技能，用伪计划改写检索查询。前者保留情境如何影响执行，后者沿行动层级组织可调用知识，两者为经验和技能之间的连接提供了具体接口。</p>
+<p>将同一批轨迹分别组织为案例、步骤规则和分层技能，再固定检索与上下文预算，可以比较任务分解、参数适配和执行成功。按视觉变化、工具接口变化与任务目标变化分别测试，并保存实际调用的知识片段，有助于定位情境证据和行动结构各自带来的帮助。</p>
+</li>
+<li><p><strong>类型、组合与前后置条件。</strong> <a href="https://arxiv.org/abs/2603.00718">SkillCraft</a>自动组合、缓存并执行工具代码，分别测试平坦与嵌套技能、跨难度和跨模型复用；<a href="https://arxiv.org/abs/2504.07079">SkillWeaver</a>把网页经验封装为参数化API，并以参数测试、调试和前置条件过滤支持调用。组合能力由此可以沿输入类型、参数绑定和执行条件逐层分析。</p>
+<p>在相同原子工具与训练任务下，改变技能深度、接口粒度和参数约束，并分别记录调用执行率、端到端成功与修复步数，可以定位组合链中的瓶颈。把缓存命中、工具版本变化和嵌套失败传播加入测试，还能评价技能库在重复工作负载中的维护价值。</p>
+</li>
+</ul>
+<h2 id="2-反馈与信用追踪经验怎样进入下一次决策">2. 反馈与信用：追踪经验怎样进入下一次决策</h2>
+<ul>
+<li><p><strong>学习对象与配对干预。</strong> <a href="https://arxiv.org/abs/2602.02474">MemSkill</a>训练轻量控制器选择有序记忆操作，并由设计器周期性演化技能；<a href="https://arxiv.org/abs/2603.08561">RetroAgent</a>把回顾进展和反思教训放进策略训练；<a href="https://aclanthology.org/2026.findings-emnlp.1326/">PEAM</a>通过失败—修正轨迹把Minecraft经验写入隔离LoRA。经验由此可以进入操作选择、执行策略或专门的参数技能，三种载体各有明确的更新接口。</p>
+<p>围绕同一任务流记录控制器参数、执行器参数、技能文档和外部记忆的变化，能够把持续改进分解到具体模块。固定教师数据与交互预算，再测首次行动成功、适应速度、旧任务保持和部署费用，可以比较轻量控制、策略训练与技能内化各自适合的使用频率和任务稳定度。</p>
+<p><a href="https://proceedings.mlr.press/v306/ye26j.html">UMEM</a>在邻域问题上比较候选的加入效果；<a href="https://arxiv.org/abs/2605.21768">Memory-R2</a>从同一中间记忆状态重采样局部会话；<a href="https://aclanthology.org/2026.emnlp-main.491/">D2Skill</a>以同任务、同策略的技能组和基线组更新技能效用。配对单位从候选、会话延伸到任务组，使信用估计拥有不同的反馈长度与计算需求。</p>
+<p>保存干预前的记忆状态、任务输入、随机种子和执行预算，可以沿候选、技能集合与完整轨迹逐层比较收益。进一步记录估计方差、评判调用和信用排序的跨轮稳定性，能够帮助选择适合在线更新的低成本信号，以及适合技能准入的更细粒度验证。</p>
+</li>
+<li><p><strong>失败诊断与动作经验。</strong> <a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a>分别诊断成功与失败轨迹，并行形成补丁，再层次合并为统一技能目录；<a href="https://arxiv.org/abs/2603.12056">XSkill</a>通过跨轨迹批评与合并、修订、剪枝维护知识。两者把失败转化为可再利用的分析产物，使技能构建能够保留错误出现的条件与修复方向。</p>
+<p>在相同轨迹和诊断信息下，分别保存错误表征、触发前提、修复动作与验证结果，再比较其在新任务中的命中率和修复成功。对工具异常、规划错误和感知错误分层，可以观察哪些教训适合跨任务保留，哪些更依赖具体界面；同时记录成功轨迹上的行为保持，能评价补丁的影响范围。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10009899">XENON</a>把经验写入两个互相连接的对象：依赖图保存获得物品所需的前置关系，动作记忆保存物品—动作的成败计数。复用曾成功的动作可以直接形成子目标；对全部候选动作的系统探索则为依赖修订提供触发信号。这种结构让“需要什么”和“如何获得”各有可更新的位置。</p>
+<p>固定控制器及初始知识，分别加入依赖修订、动作记忆与停滞恢复，可以观察二值反馈怎样改变下一次尝试。再按动作容忍阈值、库存状态和控制器可靠性分组，联合报告依赖学习EGA、获得目标的成功率与动作尝试数，能够把经验维护的收益定位到知识结构和执行选择。</p>
+</li>
+<li><p><strong>准入反馈与同题探索。</strong> <a href="https://aclanthology.org/2026.acl-long.27/">Experience-following研究</a>将记忆加入的评判质量、后续调用和删除策略纳入连续任务实验；<a href="https://aclanthology.org/2026.findings-acl.829.pdf">ReMe</a>在达到调用门槛后使用历史成功比例维护经验；<a href="https://aclanthology.org/2026.emnlp-main.423/">MemGuard</a>把验证信号保存为可继续参与检索、冲突处理和归档的元数据。经验的生命周期由此可以沿准入证据与使用历史共同组织。</p>
+<p>为每条经验保存任务类型、调用次数、共同检索的其他条目和后续结果，可以观察维护分数随任务分布变化的过程。再对频次门槛、评判噪声和活动库预算做交叉比较，并加入固定前缀的配对续跑，能够同时研究低成本维护信号与经验贡献的识别精度。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10007887">ReasoningBank</a>从自评成功与失败轨迹提炼策略，MaTTS进一步用同题多条经历形成对照，再将提炼的记忆带入后续任务。<a href="https://aclanthology.org/2026.findings-acl.829/">ReMe</a>则把持续调用后的效用反馈接到记忆维护上。两条路线共同提供了从经历生成、策略抽象到后续使用的可追踪接口。</p>
+<p>可以为每条经验保存生成任务、评判信号、提炼版本、调用情境和后续结果，在相同总采样预算下分别绘制当前题表现与未来留出题表现。再交叉更换经验生成模型和执行模型，比较原轨迹、策略说明与可执行技能的迁移表现。这样的设计能具体回答哪些经验改善了当前探索、哪些结构支持了跨任务复用，以及维护信号怎样随执行者变化。</p>
+</li>
+</ul>
+<h2 id="3-技能与迁移联合比较作者执行器和路由">3. 技能与迁移：联合比较作者、执行器和路由</h2>
+<ul>
+<li><p><strong>模型迁移与工具抽象。</strong> <a href="https://arxiv.org/abs/2504.07079">SkillWeaver</a>将GPT-4o构建的固定网页API库交给GPT-4o-mini使用；<a href="https://arxiv.org/abs/2603.25158">Trace2Skill</a>测试跨规模、模型族和任务域的静态技能迁移；<a href="https://arxiv.org/abs/2603.12056">XSkill</a>也把固定知识的跨模型复用作为单独实验。技能产物因此成为连接模型能力和环境经验的可交换接口。</p>
+<p>用作者模型与执行模型的交叉矩阵，固定技能库、检索器和测试任务，可以观察知识质量、理解能力与工具熟练度怎样共同作用。为每个组合同时报告任务成功、阅读token、适配调用和构库费用，再按技能长度与前置条件复杂度分层，有助于选择适合小模型消费的技能形式。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10008993">TVP</a>从成功程序的共同计算模式中生成参数化工具，再把所属簇的原程序改写为新工具调用。执行验证检查整组程序，结果变化由视觉judge结合图像与轨迹评价；相近工具的合并也沿用同一验证过程。具体经历因此能够逐步转成紧凑的计算接口，并保留回到原任务检查的路径。</p>
+<p>可以保存抽象前后相同问题的程序、执行结果和调用图，比较程序复杂度、运行费用及答案变化；将库固定后再迁移到新题型，评价函数接口在新情境中的使用。把同题多轮更新与冻结库迁移分别报告，并同时记录例库和工具库的贡献，可以把经验覆盖、函数抽象与实际调用的收益展开。</p>
+</li>
+<li><p><strong>路由覆盖与向量尺度。</strong> <a href="https://arxiv.org/abs/2603.22455">SkillRouter</a>用技能正文训练检索与重排，并通过近重复过滤和列表竞争组织训练；其Hard设置包含79,141个候选与75个查询。<a href="https://arxiv.org/abs/2603.04448">SkillNet</a>进一步用能力契约、关系和任务Wiki组织候选与技能集合。大库路由由此同时涉及候选辨别和多技能编排。</p>
+<p>沿相同查询记录候选召回、所需技能全覆盖、实际阅读和执行成功，可以定位知识在哪个接口转化为帮助。固定候选库后加入同义、近重复与参数差异干扰，再分别统计单技能和多技能任务，并将预计算、在线延迟与执行token分账，能够把路由质量连接到可部署的成本。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10009482">TokMem</a>把过程压缩为专用可训练token，并保持语言模型骨干冻结。新增嵌入的范数会参与路由logit，§2.4以旧token的平均范数重新缩放新token，同时保留其方向。技能的表示内容、路由竞争和持续可调用性因而拥有可分别调节的接口。</p>
+<p>可以固定训练样本、骨干和新旧技能集合，交叉比较嵌入方向与范数校准，记录旧技能被选中率、新技能调用率以及执行结果。将原子任务回忆和多步工具组合分开，再按新技能加入批次跟踪路由混淆、旧任务保持与新增训练费用，可以研究参数隔离和路由尺度各自怎样服务持续积累。</p>
+</li>
+<li><p><strong>行为格式与组合奖励。</strong> <a href="https://iclr.cc/virtual/2026/poster/10006943">SkillFactory</a>把模型自身的解答和反思整理成验证—重试轨迹，先准备行为格式，再以RL训练实际使用。<a href="https://iclr.cc/virtual/2026/poster/10007845">函数组合研究</a>先内化原子函数，再用正确性奖励学习组合，并按函数集合与嵌套深度留出评价。技能来源、训练信号与迁移对象因而能够逐阶段对应。</p>
+<p>可以固定原子能力、训练题和采样预算，分别改变轨迹格式、反馈粒度及组合激励，测量训练前后原任务、较深组合和目标域任务的表现。将SFT起点、RL过程、重复尝试和目标域原子能力列入同一对照，可以研究哪些准备让已有经历形成可迁移的行动结构。</p>
+</li>
+</ul>
+<h2 id="4-持续维护沿状态时间和费用观察复用">4. 持续维护：沿状态、时间和费用观察复用</h2>
+<ul>
+<li><p><strong>生命周期与巩固。</strong> <a href="https://arxiv.org/abs/2610.09832">SkillForge</a>用trial、active、stable和retired四态管理技能，并结合累计成功、使用门槛与教师变异；<a href="https://aclanthology.org/2026.findings-acl.320/">PerMemSafe</a>中的SentinelMem通过事实状态转移保留风险出现与解除的演变。前者维护行动资产的表现，后者维护环境和用户事实的有效状态。</p>
+<p>将技能版本、适用前提和所依赖事实分别记录，能够追踪一项变更影响哪些调用。围绕接口升级、事实更新和任务偏好变化构造任务流，报告失效发现时间、受影响任务恢复、旧任务保持与维护费用，可以比较定期整理和事件触发维护的适用场景。</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.1619/">RecMem</a>先保留可检索的原交互，等相近内容持续复现后再做情景巩固，并从对应原文恢复摘要中省略的细粒度事实。这为记忆抽象增加了一个可操作的时机变量：信息的复现次数与相似度共同调度构库计算，原交互仍可为具体查询提供细节。</p>
+<p>结合<a href="https://aclanthology.org/2026.findings-acl.866/">Memp</a>对原轨迹与抽象脚本的比较，可以把“何时巩固”和“抽象成什么”拆成两个实验轴。在固定总预算的任务流中，分组放入反复出现的稳定知识、一次出现的关键条件与持续变化的偏好，再测构库成本、细节恢复、更新响应和下游成功率。这样能够把记忆粒度选择落实到信息频率、任务目标与实际使用收益。</p>
+</li>
+<li><p><strong>使用频率与分阶段观察。</strong> <a href="https://arxiv.org/abs/2504.07079">SkillWeaver</a>将探索、参数测试与调试投入可复用API库；<a href="https://aclanthology.org/2026.emnlp-main.1657/">Web代理预算研究</a>汇总执行、诱导、检索和验证的LLM token，并比较步数和裁剪配置。构库、单次消费与维护由此形成三个相互连接的成本阶段。</p>
+<p>将任务成功与累计调用次数放在同一条成本曲线上，计入建库、重试、验证和版本修复，可以估计技能在何种复用频率下产生净收益。固定总token与真实工具调用预算，再按网站变化频率分组，能够比较静态技能、在线整理与直接执行在长期工作负载中的表现。</p>
+<p><a href="https://arxiv.org/abs/2606.02461">AgentCL</a>通过明确的任务复用关系和两遍协议，展开经验收益、稳定复用与独立任务迁移；<a href="https://arxiv.org/abs/2605.29341">WorldMemArena</a>沿写入、状态维护、检索和使用四阶段设置观测点。前者描述能力随任务序列怎样变化，后者帮助定位变化发生在哪个记忆接口。</p>
+<p>保存每轮知识库快照，并对首次执行、冻结库重测和独立任务分别评价，可以把积累、保持和迁移放在同一时间轴上。进一步在四个阶段逐项替换为标准参照，联合记录任务成功、证据覆盖、旧状态使用和总预算，有助于把长期表现连接到具体可改进的系统环节。</p>
+</li>
+<li><p><strong>增量维护与历史回访。</strong> <a href="https://iclr.cc/virtual/2026/poster/10008343">ACE</a>通过局部补丁维护playbook条目，<a href="https://iclr.cc/virtual/2026/poster/10011811">ReMemR1</a>在长文档推理中调用历史记忆，<a href="https://iclr.cc/virtual/2026/poster/10008626">GLoW</a>以高价值轨迹前沿连接状态选择和局部反思。三者分别保留可更新的经验条目、可重新访问的信息和可继续探索的状态，形成写入、恢复与行动选择三个控制位置。</p>
+<p>一套有用的比较可以固定经历流及执行模型，保存每次决策前的库快照、增量补丁、回访命中和被选状态，追踪经验如何影响后续行动。再按早期证据位置、反馈稀疏程度及任务切换方式分组，报告正确性、环境步数、模型调用和维护费用，能够研究局部修订、信息恢复与主动探索各自的成本收益。</p>
+</li>
+<li><p><strong>训练跨度与测试保持。</strong> <a href="https://iclr.cc/virtual/2026/poster/10008579">ELMUR</a>将逐层记忆读写和分段处理结合，使用LRU槽位更新把早期观测带到后续行动。短窗口、分段数与测试走廊长度分别作为可调量，跨长度实验则把训练分布与测试延迟交叉安排，使记忆策略的时间尺度成为具体的研究对象。</p>
+<p>可固定示范、模型规模与训练预算，交叉改变窗口、槽位和更新混合系数，再记录不同延迟下的成功率与计算费用。将训练运行、环境种子和任务作为不同统计层级，分别评价合成线索回忆、部分可观测控制和视觉操作，能够研究记忆保留怎样服务各类行动需求。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10007696">记忆分类与评测研究</a>把代理上下文长度K和任务相关时域ξ放在同一实验定义中。固定Minigrid走廊L=21时ξ=22，混合走廊则含ξ为7–22的任务。按ξ相对K分层，可以观察当前可见历史与更长期状态各自参与决策的区间。</p>
+<p>可以固定观测编码器、训练轨迹及模型规模，交叉改变K、线索出现位置和决策延迟，再记录成功率、回报与保持曲线。<a href="https://iclr.cc/virtual/2026/poster/10007816">RATE</a>的分段读写与记忆阀为这一对照提供具体接口；将编码成本和额外状态容量一起记录，可以连接记忆跨度与行动预算。</p>
+</li>
+</ul>
+<h2 id="5-个人与共享记忆对齐权限来源和任务">5. 个人与共享记忆：对齐权限、来源和任务</h2>
+<ul>
+<li><p><strong>权限风险与共享属性。</strong> <a href="https://arxiv.org/abs/2608.02613">MemArena</a>把回忆、跨会话推理、拒答和权限组织为不同评价维度，并用ALLOW与DENY任务观察授权使用；<a href="https://aclanthology.org/2026.findings-acl.320/">PerMemSafe</a>同时关注风险存在和风险解除后的响应。记忆的可用性因此可以结合当前受众、使用目的和事实状态表达。</p>
+<p>固定事实与问题，分别改变请求身份、授权范围和风险状态，记录证据找到率、授权披露正确率、隐私保持与建议效用，可以定位检索、权限判断和生成之间的接口。对状态更新前后保存成对任务，还能追踪治理规则怎样随用户情境演变。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10008868">CIMemories</a>把同一人的记忆属性放进不同目的与接收者的任务中，用属性是否曾在不合适情境披露，以及每个任务是否获得必要信息，连接隐私和效用。标签来自隐私人格一致的判断，响应中的真值披露由独立的REVEAL步骤识别，因而规范设定与实际使用各有可检查的接口。</p>
+<p>可以固定profile、任务集合、标签和披露judge，交叉改变访问次数、生成次数及可读属性范围，记录披露累积和任务完整性曲线。以用户profile为统计分组，保留单次使用与持续使用的差别，再把访问权限、读取选择和最终响应作为不同干预位置，可以研究记忆共享如何适应持续变化的使用目的。</p>
+</li>
+<li><p><strong>操作契约与状态轨迹。</strong> <a href="https://aclanthology.org/2026.findings-acl.100/">Text2Mem</a>将意图翻译为带作用范围和参数的操作契约，再用SQL断言检查目标状态；ESR统计可执行性，EMR统计满足的断言比例。<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fd1eff9dd295df50a41f2521942fa31d-Abstract.html">MemoryAgentBench</a>则通过逐块摄入与后续问题观察记忆的使用结果。前者提供状态转换的检查点，后者提供长期信息消费的评价场景。</p>
+<p>将同一组事实更新表达为原子操作和组合工作流，保存操作前后状态、来源与查询结果，可以连接意图解析、状态维护和最终回答。按语言、指令间接程度、工作流长度与冲突类型分层，再比较完整工作流通过率和断言满足率，有助于选择适合长期治理的操作接口。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10007039">AMemGym</a>先固定用户状态变化蓝图，再让被测助手参与互动，并用状态探测区分write、read与utilization环节。<a href="https://aclanthology.org/2026.findings-acl.1315/">PersonaAgent</a>通过persona提示把用户记忆接到工具行动，近期真实响应又为persona更新提供反馈。记忆的价值因此可以沿“何时得知、怎样保存、何时调用、怎样行动”逐步观察。</p>
+<p>在同一状态蓝图下，可以配对比较固定回放与实时互动，同时保存每个助手实际接触的信息、写入记录、检索结果和最终行动。随后分别干预记忆条目、检索集合与persona指令，记录偏好更新后的响应速度、任务成功和反馈成本。状态探测提供过程诊断，配对干预进一步连接具体记忆操作与行动变化，也便于分析持续使用中的学习和遗忘。</p>
+</li>
+<li><p><strong>获取、使用与证据会话。</strong> <a href="https://iclr.cc/virtual/2026/poster/10010718">MEMENTO</a>围绕物体的个人语义和用户习惯，配对记忆获取与后续使用阶段。相同环境目标在获取阶段由明确指令描述，在使用阶段通过个人称呼或生活习惯表达。分层用户画像图把用户、知识类型、对象与时序关系连接起来，使同一行动目标拥有可追踪的记忆解释过程。</p>
+<p>固定目标、感知和执行技能后，可以分别替换指令中的个人引用、检索到的经历与画像关系，观察目标解释、技能选择和最终重排怎样变化。按同一目标配对报告完成比例、成功率、规划周期与模拟步数，再对单记忆和联合记忆任务分组，能够把个人知识的组合使用落实到具体规划环节。</p>
+<p><a href="https://iclr.cc/virtual/2026/poster/10006811">Memory-T1</a>将时间过滤、语义召回和会话选择串联起来，并用回答正确性、证据grounding及时间一致性组织训练反馈。查询时间范围、事件跨度和证据会话标注用于训练奖励；部署时，模型从问题与历史中预测所需时间信息，形成完整的时间推理输入链。</p>
+<p>可沿“时间解析→候选保留→证据选择→回答”保存中间结果：固定后续选择器替换时间范围，再固定时间范围比较召回和选择策略。按相对时间表达、跨会话事件及干扰历史分组，同时记录证据覆盖与最终正确性，可以识别时间误差沿记忆调用链的传播方式，并为时间条件变化下的技能复用提供明确接口。</p>
+</li>
+<li><p><strong>用户反馈与时间边界。</strong> <a href="https://arxiv.org/abs/2604.24893">ReFocus</a>把查询、初始预测片段和用户反馈共同交给FALM，使“更早一些”或对象属性补充进入视频时刻定位。反馈指向一次具体检索结果，修改对象、时间关系和参考片段因而形成可观察的纠正接口。</p>
+<p>可以在固定视频、初始预测和反馈预算下，分别提供时间线索、对象属性和二者组合，跟踪同一问题的R@1/R@5及IoU变化。再分开生成反馈、人工反馈与多轮交互，记录每轮检索和用户输入成本，可以研究哪类情境补充最容易转化为有效的记忆访问。</p>
+</li>
+</ul>
+<h2 id="6-多模态与主动形成检验保留和检索的内容">6. 多模态与主动形成：检验保留和检索的内容</h2>
+<ul>
+<li><p><strong>检索路径与情境键。</strong> <a href="https://iclr.cc/virtual/2026/poster/10008269">RF-Mem</a>根据候选分数和熵选择直接检索或聚类扩展；<a href="https://iclr.cc/virtual/2026/poster/10008001">MemGAS</a>在会话、话语与摘要等粒度之间组织关联和路由；<a href="https://iclr.cc/virtual/2026/poster/10008829">AssoMem</a>把话语锚定到clue节点，再融合相关性、重要性与时间信息。这三种接口分别改变搜索过程、候选表示和证据排序，可以组成有分工的记忆调用链。</p>
+<p>比较时可固定底层嵌入和历史内容，逐层观察候选召回、被注入证据的有效信息及最终回答。候选数量、分数温度、最终证据token和标注校准数据共同决定路由信号的含义；将分支比例、延迟与回答准确率并列，可以定位计算预算在哪一层产生收益。AssoMem的作者融合实现用相关性标注拟合查询类型权重，校准样本及其与测试问题的隔离因而是一个具体比较轴。</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.584/">STITCH</a>为轨迹步骤保存当前潜在目标、动作类型和显著实体类型，再按当前步骤的意图兼容性筛选与排序历史。同一实体在不同目标下需要的属性因而可以通过检索键区分，记忆组织也能沿目标切换和行动阶段建立联系。</p>
+<p>可以固定原始轨迹、编码器和读取预算，对照实体匹配、语义匹配和完整意图键；在重复提及、目标切换和跨阶段引用中分别记录命中、上下文干扰与任务结果。把目标分段、动作识别及实体属性选择逐项干预，可以研究情境线索怎样影响经验在下一步的实际使用。</p>
+</li>
+<li><p><strong>人物、声音与事件。</strong> <a href="https://iclr.cc/virtual/2026/poster/10009685">M3-Agent</a>围绕人物实体组织多模态长期记忆，将视觉与听觉信息连接到事件记录，再以多轮Search/Answer控制调用证据。实体标识与姓名映射让同一个人物在不同片段和提问方式中保持联系；记忆构建模型与检索推理控制器分别承担信息组织和证据使用。</p>
+<p>固定视频、人物映射和回答控制器后，可以比较视觉证据、声音证据及联合检索怎样改变人物相关问题的回答。按视频留出、身份留出和相邻片段隔离组织测试，并分别统计视频、问题、实体和检索轮次，能够研究记忆表示的跨模态关联与控制器的调用策略。保留每轮证据片段及实体映射还可以追踪检索错误如何进入后续推理。</p>
+</li>
+<li><p><strong>视觉冗余与主动追问。</strong> <a href="https://iclr.cc/virtual/2026/poster/10011504">MemoryVLA</a>在感知与认知两条流中合并相似的相邻记忆，<a href="https://iclr.cc/virtual/2026/poster/10011810">MemER</a>则累积关键帧提名，对时间索引聚类并取中位帧。前者围绕表征压缩维护容量，后者围绕决策相关事件选择经历；物体位置、已完成动作和重复次数因此可以成为不同的保留目标。</p>
+<p>可以固定近期观测窗口、示范和总读取预算，比较相似性合并、事件关键帧与均匀抽样，联合记录位置回忆、进度识别、计数误差和最终操作成功率。将人工关键帧规则、干预示范及两个层级策略的成本单列，再按遮挡、重复动作和延迟分组，可以定位哪类事件信息支持后续行动。</p>
+<p><a href="https://aclanthology.org/2026.findings-emnlp.915/">AEMAgent</a>先用惊讶信号选择事件，再对接受的事件进行自我提问，丰富情景描述；预测与观察之间的差异驱动后续反思，语义巩固继续压缩保留的信息。这条链把“哪些经历进入记忆”和“每段经历提取哪些细节”拆成两个可操作的写入环节。</p>
+<p>可以固定原始帧、时间戳、字幕模型和总调用预算，交叉比较固定窗口／事件选择与单次描述／主动追问，分别记录事件覆盖、任务相关属性、写入量、检索命中及最终回答。再沿<a href="https://aclanthology.org/2026.findings-emnlp.905/">EMemBench</a>的固定暴露条件重复比较，可以追踪相同经历经过不同写入决策后，哪些空间、时间或关系线索进入了后续使用。</p>
+</li>
+</ul>
+<span hidden id="1-语义匹配与经验效用共同决定记忆的调用价值"></span><span hidden id="10-复用频率与维护周期共同决定技能的成本收益"></span><span hidden id="11-权限与风险状态让个性化记忆拥有明确的使用接口"></span><span hidden id="12-任务流与分阶段观测共同刻画持续学习"></span><span hidden id="13-记忆粒度可以围绕执行目标选择"></span><span hidden id="14-持续使用反馈可以连接记忆准入与后续维护"></span><span hidden id="15-操作契约与状态断言提供互补的记忆评价接口"></span><span hidden id="16-复现信号调度巩固任务目标决定保留的细节"></span><span hidden id="17-同题探索与跨题复用形成两条可追踪的学习曲线"></span><span hidden id="18-状态轨迹把信息暴露记忆操作和个性化行动连接起来"></span><span hidden id="19-检索控制可以分别落在路径粒度与证据信号上"></span><span hidden id="2-学习对象决定经验如何进入下一次决策"></span><span hidden id="20-配对的获取与使用任务可以定位个人记忆进入行动的位置"></span><span hidden id="21-时间范围与证据会话共同定义记忆选择的监督对象"></span><span hidden id="22-增量维护历史回访与探索前沿提供三种可追踪的记忆控制"></span><span hidden id="23-人物实体把视觉声音与事件记忆接到同一检索接口"></span><span hidden id="24-成功与失败反馈可以分别更新依赖知识和动作经验"></span><span hidden id="25-原例重写与跨任务冻结库让工具抽象拥有可检验的使用接口"></span><span hidden id="26-训练跨度与测试延迟可以共同刻画记忆读写策略的迁移"></span><span hidden id="27-新增技能的向量尺度可以成为旧技能可调用性的维护接口"></span><span hidden id="28-共享记忆的使用可以沿任务接收者和属性组合评价"></span><span hidden id="29-视觉记忆维护可以分别控制内容冗余与行动事件覆盖"></span><span hidden id="3-配对干预的起点与作用范围塑造经验信用"></span><span hidden id="30-行为格式准备与组合奖励可以分阶段塑造技能学习"></span><span hidden id="31-目标动作和实体可以共同构成情境化记忆的检索键"></span><span hidden id="32-事件选择与主动追问可以分别控制视觉记忆的形成"></span><span hidden id="33-任务相关时域与可见上下文共同定义记忆保持实验"></span><span hidden id="34-用户反馈可以直接约束一次情景检索的时间边界"></span><span hidden id="4-情境证据与行动结构可以通过分层接口协同复用"></span><span hidden id="5-失败诊断可以沉淀为带触发条件的修复知识"></span><span hidden id="6-作者模型与执行模型构成技能迁移的两个可控轴"></span><span hidden id="7-组合接口把技能复用推进到类型与前后置条件"></span><span hidden id="8-技能路由可以沿候选覆盖集合完整性与执行收益逐层评价"></span><span hidden id="9-生命周期可以围绕技能状态与事实状态分别维护"></span></main></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>history-and-boundaries</title><link rel="stylesheet" href="style.css"><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main id="top"><p><a href="README.html">返回论文目录</a></p>
+<h1 id="从记忆维护到条件化技能组合">从记忆维护到条件化技能组合</h1>
+<p>记忆维护、共享与技能组合都依赖历史，但它们使用的历史、优化的对象和评价单位不同。本页按首次公开年月比较五项研究，重点检查：经验是否适用于新情境，改进是否来自额外预算，以及失败证据能否约束下一次复用。版本和代码入口见<a href="timeline.html">时间线</a>。</p>
+<h2 id="2026-09主动探测能补查检索弱点仍需核实生成内容">2026-09：主动探测能补查检索弱点，仍需核实生成内容</h2>
+<p><a href="https://arxiv.org/abs/2609.34545v1">MemDream v1</a> §3用三个LoRA角色生成探针、诊断失败和修复图。SFT与GRPO在部署前完成；测试时参数冻结，仅修改外部记忆。探针答案来自源节点原文，能约束自生成目标，却不能保证合并、综合产生的每条事实正确。软降权保留prune节点，不能据此把所有重写都称为无损。</p>
+<p>表2的LoCoMo四类等权F1为55.14，对FluxMem增3.98；摘要的4.5与此不同。附录统计又仅对可用输出计算，GPT读者为9个对话、1377问；缺FluxMem逐问输出，故最强基线比较仍是点估计。附录E中规则探针的区分度和下游对齐反而略优，主动查缺的价值不能全归给更复杂的生成器。约22分钟的典型后台周期与另一配置约36.8分钟的实测不能混用；后者还排除了初始建库和探针生成。</p>
+<h2 id="2026-10完整保留原文仍要检查回答器实际看到了什么">2026-10：完整保留原文，仍要检查回答器实际看到了什么</h2>
+<p><a href="https://arxiv.org/abs/2610.02002v1">Mem++ v1</a> §3保存完整文档和日期，写入只编码、不生成摘要，主实验关闭整理。OrgMemBench只有一个合成组织的443文档、73题；完整原文是强基线的证据，适用范围尚小。附录B说明40k字符限制实际只送入约19条，排在后面的近期保留槽和图三元组均未到达回答器，因此该组织实验不能证明这两个分支有效。</p>
+<p>附录B.2中LongMemEval-S自有结果为470个非拒答问题，而引用基线为500问；LoCoMo也同时出现1540与1520的口径。排名需保留这些限制。标签消融检索上下文字节相同但下降2分，作者将其归为运行噪声，不能当标签贡献。图三元组无日期，整理合并使用最早日期，两种变体均可能越过as-of边界；这些问题不应被转嫁到默认关闭的分支上。</p>
+<h2 id="2026-11共享粒度同时涉及有效性和合法受众">2026-11：共享粒度同时涉及有效性和合法受众</h2>
+<p><a href="https://arxiv.org/abs/2611.10439v1">MixUA v1</a>把经验分配给PAIR、USER、AGENT和GLOBAL，区分可复用与受保护写入流，再做周期审查。主实验三轮包含重复任务；不同用户或代理首次拿到同一任务，并不等于所有参与者均未见题。另设随机首遇任务与冻结库的20题留出，提供更直接的跨任务证据。</p>
+<p>植入私密事实的泄漏至多约0.02%，和0.9—4.8%的偏好泄漏不是同一指标；低植入命中不能外推任意敏感信息的保护。5/20/100用户均为合成群体，规模实验每档单种子，四范围不能表达团队子群。主表费用含写入：LLM写入＋审查约3.43美元/任务，无记忆约0.30美元，质量与个性化收益伴随成本。10k字符/范围的较小预算仍胜GLOBAL-only，是更有用的预算对照。</p>
+<h2 id="2026-11优化器需要记住修改理由才能继续调整产物">2026-11：优化器需要记住修改理由，才能继续调整产物</h2>
+<p><a href="https://arxiv.org/abs/2611.18856v2">Self-Improvement Memory v2</a> §3为harness的提出者和选择器保留根因、编辑、预期、实测与来源，而非把这些记录直接交给任务代理。完整记忆被每轮全量读取，目标阶段继续追加。十个独立编码源运行各自分出同起点的有/无SIM继续优化：9对有利、1对负例，均值差2.36分，95%区间[1.05, 3.68]。</p>
+<p>其他域主要为每条件一次完整优化；每题五次rollout衡量执行随机性，不能当五次独立优化。对照匹配轮次和候选数，没有证明token和总费用相同；完整SIM继承与在线更新的作用也未拆开。跨代链在最终一代低于重新优化0.8分，且接口必须兼容，所以这些结果支持条件性续做，而非无界递归改进或普遍正迁移。</p>
+<h2 id="2026-11行为差异需要决策前条件也需要回放检验">2026-11：行为差异需要决策前条件，也需要回放检验</h2>
+<p><a href="https://arxiv.org/abs/2611.36142v1">History-Based Behavior Transfer，HBT v1</a> §3按训练表现选主技能，以其他技能的行为差异为候选，定位历史中的频率突变，比较收益和退化轨迹，再附加可在决策前判断的条件。它直接回应无条件组合的干扰问题；但同一backbone负责生成、组合和执行，四模型结果是分别优化，不能当固定技能跨模型迁移。</p>
+<p>§5.4的77.21%是对行为消融参考标签的一致率，且排除了不翻转的样本，不是整体正确率。更直接的证据来自§5.6：从同一测试决策前状态比较主技能与无条件转移，条件True组净增、False组净损。但True组仍有7—14.7%的退化，条件不是安全凭证。方法使用更多优化历史与调用，作者未做总计算预算匹配；主平均胜出不意味着每项都超过最佳单技能。</p>
+<h2 id="评价单位对照">评价单位对照</h2>
+<table>
+<thead>
+<tr>
+<th>研究</th>
+<th>对象与关键样本</th>
+<th>需要分开的指标或预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MemDream</td>
+<td>MSC训练；LoCoMo十对话，统计部分九对话；MAB九子任务</td>
+<td>类别宏平均与逐问微平均；规则/生成探针；离线维护与在线延迟</td>
+</tr>
+<tr>
+<td>Mem++</td>
+<td>OrgMemBench73题、247评分维度；LME-S自有470题</td>
+<td>部分rubric分与二元判分；引用基线题集；检索量与实际送入上下文</td>
+</tr>
+<tr>
+<td>MixUA</td>
+<td>171尝试/轮×三轮、三运行；随机八轮两种子；20题留出</td>
+<td>同题跨用户复用与未见题；事实/偏好泄漏；含写入费用与字符预算</td>
+</tr>
+<tr>
+<td>SIM</td>
+<td>四域；源/目标各十轮、每轮五候选；十对编码源运行</td>
+<td>执行rollout与独立优化run；各域原指标；候选预算与真实总成本</td>
+</tr>
+<tr>
+<td>HBT</td>
+<td>五基准，每项15训练/30验证；四backbone；V*161问</td>
+<td>任务成功、行为标签一致与回滚Gain/Loss；历史采集/分析成本</td>
+</tr>
+</tbody>
+</table>
+<p>这些研究支持一个共同的实验要求：将经验的内容、消费者、适用条件和来源历史同时保留下来，再分别检查效果、回归和费用。源节点仍存在、条件能触发或某次回放通过，各自都只是生命周期中的一项证据。相关方法的信用与撤回机制见<a href="credit-and-governance.html">经验信用与技能治理</a>。</p><span hidden></span></main></body></html>

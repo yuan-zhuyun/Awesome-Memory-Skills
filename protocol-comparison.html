@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>protocol-comparison</title><link rel="stylesheet" href="style.css"><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{margin:38px auto 46px;max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.entry{border-bottom:0!important}.footer{border-top:0!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main id="top"><p><a href="README.html">返回论文目录</a></p>
+<h1 id="经验效用与验证八篇论文的协议比较">经验效用与验证：八篇论文的协议比较</h1>
+<p>相似、被调用、回答正确和改善未来行动，是不同层次的证据。下表按首次公开年月排列，发表月或已录用会期另列；围绕各论文实际改变的对象比较，不把方法标签当成统一的因果保证。</p>
+<p><a href="README.html">论文清单</a> · <a href="timeline.html">时间线</a> · <a href="benchmarks.html">数据与指标</a> · <a href="data/protocol-comparison.json">结构化对照</a></p>
+<h2 id="方法与控制对象">方法与控制对象</h2>
+<table>
+<thead>
+<tr>
+<th>首次公开 / 发表或会期</th>
+<th>工作与资源</th>
+<th>更新对象</th>
+<th>反馈与比较</th>
+<th>能支持的结论及边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-10 / 2026-07（发表）</td>
+<td><a href="https://proceedings.mlr.press/v306/wu26bf.html">EvolveR</a> · ICML 2026 regular · <a href="https://github.com/Edaizi/EvolveR">Code</a></td>
+<td>原则库与历史评分；在线阶段另有任务策略GRPO训练</td>
+<td>原则使用/成功计数；同权重推理时开放或关闭经验检索；历史评分估计使用后的表现；禁检索消融检验整个经验通道</td>
+<td>评分不是逐原则删除增益；检索消融不能单独分解每条原则贡献</td>
+</tr>
+<tr>
+<td>2026-01 / 2026-12（会期，已录用）</td>
+<td><a href="https://arxiv.org/abs/2601.03192">MemRL</a> · NeurIPS 2026 poster · <a href="https://github.com/MemTensor/MemRL">Code</a></td>
+<td>外部记忆内容与标量Q；任务LLM权重冻结</td>
+<td>环境终局回报，通过EMA更新实际注入上下文的记忆；语义门控后的相似度/Q加权检索，对比不更新Q及不同权重</td>
+<td>同轮多条记忆共享回报，不能从Q直接推断每条记忆的边际贡献</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-12（会期，已录用）</td>
+<td><a href="https://arxiv.org/abs/2602.02474">MemSkill</a> · NeurIPS 2026 poster · <a href="https://github.com/ViktorAxelsen/MemSkill">Code</a></td>
+<td>PPO选择控制器与可编辑技能库；执行器、设计器LLM冻结</td>
+<td>用构建后记忆回答训练问题，回报指导有序Top-K技能选择；随机选择、固定初始技能、仅修改不新增技能的组件消融</td>
+<td>选择与演化的整体作用不等于单技能信用；训练回退不是独立安全验收</td>
+</tr>
+<tr>
+<td>2026-02 / 2026-07（发表）</td>
+<td><a href="https://proceedings.mlr.press/v306/ye26j.html">UMEM</a> · ICML 2026 regular · <a href="https://github.com/ATH-MaaS/Marco-DeepResearch/tree/116de069a840142f59023bcdb718b1446b05620b/Marco-DeepResearch-Family/UMEM">Code</a></td>
+<td>抽取/管理优化器GRPO训练，同时更新记忆库；executor冻结</td>
+<td>在源题之外的语义邻题上比较有/无候选更新的正确性与长度；候选更新的邻域平均差分；仅双方正确时计效率项</td>
+<td>邻域是未来复用代理；正式公式与公开代码基线、符号和UPDATE规则不同</td>
+</tr>
+<tr>
+<td>2026-03 / 2026-10（发表）</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2339/">MemMA</a> · Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing · <a href="https://github.com/ventr1c/memma">Code</a></td>
+<td>当前会话的记忆状态与修复内容；使用合成探针反馈</td>
+<td>探针答案相对合成参考的失败，触发诊断、SKIP/MERGE/INSERT；移除探针修复、协调构建或迭代检索，检验模块作用</td>
+<td>内容可回答性不是对未来行动收益的独立测量；探针只覆盖已检测缺口</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12（会期，已录用）</td>
+<td><a href="https://arxiv.org/abs/2605.20616">Auto-Dreamer</a> · NeurIPS 2026 poster</td>
+<td>离线整理器GRPO训练；写入器、检索器和任务代理冻结</td>
+<td>局部替换集S的任务回报，加随机遮挡固定比例条目后的回报差；训练局部库B*=S；比较S与随机子集；另有训练/未训练整理器对照</td>
+<td>集合遮挡是平均扰动效应，不提供精确逐条贡献；局部库与部署全库分列</td>
+</tr>
+<tr>
+<td>2026-05 / 2026-12（会期，已录用）</td>
+<td><a href="https://arxiv.org/abs/2605.21768">Memory-R2</a> · NeurIPS 2026 poster · <a href="https://github.com/ahmedehabb/Memory-R2">Code</a></td>
+<td>共享抽取/管理策略；消融固定答题器，主表另有训练答题器变体</td>
+<td>同一会话前记忆anchor重采样，按该会话QA-F1与超预算惩罚打分；共享起始状态的局部组比较，联合最终记忆库的全局组回报</td>
+<td>控制早期记忆分叉，不等逐条删除信用或完整未来轨迹反事实</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td><a href="https://arxiv.org/abs/2606.02461">AgentCL / MemProbe</a> · arXiv</td>
+<td>首遍更新外部记忆；第二遍冻结记忆；另测独立留出任务</td>
+<td>PG=首遍−无记忆，SG=重测−首遍，GG=独立题−无记忆；已知依赖流、常规流和独立题；区分积累、稳定复用与泛化</td>
+<td>SG含本题经验写入的净效应，不是纯遗忘率；额外前置任务改变总预算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="实验锚点与读法">实验锚点与读法</h2>
+<p>下列数值保留各自模型、数据与指标，不用于跨论文排榜。所读预印本与正式论文的出处分别记录，不默认已读到最终会刊PDF。</p>
+<ul>
+<li>
+<p><strong>EvolveR</strong>：3B宏平均EM从0.382降至同权重禁检索0.340；真正无经验RL为0.325。两种消融不要混用。 证据：ICML正式版§3.2式2、§5.2.2–5.2.3、表3–4；版本：PMLR306 wu26bf official PDF。<a href="https://proceedings.mlr.press/v306/wu26bf.html">Paper</a></p>
+</li>
+<li>
+<p><strong>MemRL</strong>：CSR累计“曾成功”与末轮SR分别报告。固定策略和固定任务分布下的稳定性分析不能直接推广到环境漂移。 证据：arXiv v2 §3式3–4、§4.1–4.4式5–7、§5.3图4–5；版本：2601.03192v2。<a href="https://arxiv.org/abs/2601.03192">Paper</a></p>
+</li>
+<li>
+<p><strong>MemSkill</strong>：LoCoMo LLaMA的L-J为53.82，随机选择48.43；L-J含部分分，不是二值准确率。回退使用每个训练周期最后四分之一步数的平均奖励。 证据：arXiv v3 §3.3–3.5、§4.4表2、附录B.2式8；版本：2602.02474v3。<a href="https://arxiv.org/abs/2602.02474">Paper</a></p>
+</li>
+<li>
+<p><strong>UMEM</strong>：正式版允许错误引入带来负增益；双正确门控不等于任意短答案奖励。移除邻域后GPT-5.1 AIME由51.67降至41.67，属于该训练消融，非单条记忆平均效果。 证据：ICML正式版§4.1–4.2式1–5、§5.3表2、附录E/G；版本：PMLR306 ye26j official PDF。<a href="https://proceedings.mlr.press/v306/ye26j.html">Paper</a></p>
+</li>
+<li>
+<p><strong>MemMA</strong>：59/64=92.2%是检测到的构建缺口闭合比例；主LoCoMo为conv-26的152个非对抗问题，不能表述为全部任务错误修复率。 证据：EMNLP正式版§4.2式5–8、§5.4图3与过程诊断；版本：2026.emnlp-main.2339 official PDF。<a href="https://aclanthology.org/2026.emnlp-main.2339/">Paper</a></p>
+</li>
+<li>
+<p><strong>Auto-Dreamer</strong>：在线ALFWorld训练后60.2%对未训练59.2%，同时末库10954对6900token。与writer-only48.0%的对比回答不同问题；活动库大小不等全部训练或使用成本。 证据：arXiv v1 §4.3式2–3与算法1、§5.3–5.4表1–2/图3、附录B.3；版本：2605.20616v1。<a href="https://arxiv.org/abs/2605.20616">Paper</a></p>
+</li>
+<li>
+<p><strong>Memory-R2</strong>：固定GPT-OSS答题器消融中，LoGo-GRPO的F1为49.67，GRPO为46.62，差3.05分；局部分支、课程与长度归一化分别讨论。 证据：arXiv v1 §3.3式8–17、§4.1/4.3表2；版本：2605.21768v1。<a href="https://arxiv.org/abs/2605.21768">Paper</a></p>
+</li>
+<li>
+<p><strong>AgentCL / MemProbe</strong>：依赖编码流MemProbe的PG+21.9pp、SG−2.1pp、独立GG−0.8pp不能合成“持续全面变强”。失败洞见可保留，明确错误的完整交互轨迹限制复用。 证据：arXiv v3 §3.2式1–3、§4.2、附录B.6表10–14；版本：arXiv2606.02461v3，2026-09-26，28页。<a href="https://arxiv.org/abs/2606.02461">Paper</a></p>
+</li>
+</ul>
+<h2 id="从局部反馈到长期能力">从局部反馈到长期能力</h2>
+<p><strong>先区分反馈尺度。</strong> MemMA的探针检查当前内容缺口；Memory-R2控制会话操作的起始记忆；UMEM考察邻题上的候选更新；Auto-Dreamer考察替换集及其随机子集。控制范围不同，分数不能直接相互替代，也不能只按是否使用“反事实”一词排序。</p>
+<p><strong>再区分训练与部署。</strong> MemRL在运行时改外部Q，MemSkill、UMEM和Auto-Dreamer包含不同模块的参数训练，EvolveR还更新任务策略。比较低成本适应时，要列出哪些参数改变、训练监督来自哪里、部署继续更新什么，以及后台验证费用。</p>
+<p><strong>失败是监督来源，也是潜在污染。</strong> MemSkill用训练难例更新技能，MemMA用探针失败修复当前内容，MemProbe限制错误轨迹完整复用而保留失败洞见。它们并未证明任意失败记录都能转化为有效纠错技能；失败定位、修复正确性和跨题收益仍应分别验证。</p>
+<p><strong>最后检查持久复用。</strong> 局部探针通过、候选邻题改善和整个任务流泛化是不同结果。AgentCL的三种增益提供了一个诊断接口：先前经验是否帮助当前题、最终库是否仍支持旧题、独立题是否受益。持续改进的陈述应同时保留负迁移、遗失细节与预算代价。以上是基于这组论文的综合判断，不是已完成的统一实验。</p><span hidden></span></main></body></html>
